@@ -10,6 +10,7 @@
 | F-05 | 2026-12-06 | M1.4 — GitHub figures, privacy amendment | Minimal figures (Q1 A), stale cache with timestamp (Q2 A), token flow as described, privacy text as drafted. Section between work index and About; builds and renders without a token. | ACCEPTED |
 | F-06 | 2026-12-06 | M2 — hosting prep (Workers + Oracle baseline) | Prep committed and verified; execution DEFERRED per owner direction: build everything locally first, host after. Runbooks parked in `infra/`. | DEFERRED |
 | F-07 | 2026-12-06 | P2.1 — local avatar loop | WS `/talk` + HTTP `/api/answer` live on :8100; STT distil-small.en runs end-to-end; Groq honest without key. Two real bugs found and fixed (raw-bytes transcribe, blocking STT, av19 pin). | ACCEPTED |
+| F-08 | 2026-12-06 | P2.2 — RAG index + retrieval | 18 chunks (profile 3, CV 2, GitHub 12, manifest 1); unverified projects, journal, FAQ skipped per D-18. Hybrid vec+FTS5 recall verified live ("What do you study?" → education chunk first). | AWAITING REVIEW |
 
 ## F-01 consequences
 

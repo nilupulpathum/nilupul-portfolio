@@ -12,4 +12,6 @@ dependencies = [
   "av>=11,<19",
   "fastembed>=0.3",
   "httpx>=0.27",
+  "pypdf>=7.2.0",
+  "sqlite-vec>=0.1.9",
 ]

@@ -61,9 +61,15 @@ async def groq_answer(question: str, context: list[str]) -> str:
 
 
 async def retrieve(_question: str) -> list[str]:
-    """P2.2: bge-small-en-v1.5 + sqlite-vec/FTS5 hybrid over the approved
-    manifest. Empty until the manifest is approved and indexed."""
-    return []
+    """P2.2: bge-small-en-v1.5 + sqlite-vec/FTS5 hybrid over the D-18
+    manifest. Import is lazy so the loop starts without the index."""
+    try:
+        from rag import retrieve as rag_retrieve
+
+        hits = await asyncio.to_thread(rag_retrieve, _question)
+        return [f"[{hit['source']}] {hit['text']}" for hit in hits]
+    except Exception:
+        return []
 
 
 def transcribe_pcm(pcm: bytes, sample_rate: int = 16000) -> str:
@@ -91,11 +97,14 @@ def transcribe_pcm(pcm: bytes, sample_rate: int = 16000) -> str:
 
 @app.get("/healthz")
 async def healthz() -> dict[str, Any]:
+    from pathlib import Path
+
+    index = Path(__file__).resolve().parent / "data" / "rag.sqlite"
     return {
         "ok": True,
         "stt_loaded": _state["stt"] is not None,
         "groq_key": bool(os.environ.get("GROQ_API_KEY")),
-        "rag": False,
+        "rag": index.exists(),
         "tts": False,
     }
 
