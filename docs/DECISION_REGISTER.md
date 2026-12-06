@@ -52,7 +52,7 @@
 | D-14 | Voice script | To be supplied before recording | APPROVED |
 | D-15 | Project case-study content | Deferred to a later iteration | DEFERRED |
 | D-16 | GitHub figures scope | Minimal: repo count, 12-month grid, streak; stale cache with timestamp; builds without a token | APPROVED |
-| D-17 | Hosting execution | OpenNext adapter to Cloudflare Workers (Git integration); Oracle A1 baseline now, backend in Phase 2 | APPROVED |
+| D-17 | Hosting execution | OpenNext adapter to Cloudflare Workers (Git integration); Oracle A1 baseline now, backend in Phase 2 | DEFERRED |
 
 D-03 supersedes AGENTS.md §6 "Internet access: not allowed" only for the LLM call itself;
 all other constraints (no web search, no browsing, no retrieval from the internet) still hold.
