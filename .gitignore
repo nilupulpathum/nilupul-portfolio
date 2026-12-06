@@ -1,0 +1,42 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+out/
+dist/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Private personal voice material
+assets/voice/*
+!assets/voice/README.md
+!assets/voice/RECORDING_SCRIPT.md
+
+# Private portrait source — only the generated glyph grid is published
+assets/avatar/source-portrait.png
+
+# Visitor data
+visitor-audio/
+visitor-transcripts/
+conversation-logs/
+private-data/
+vector-store/
+embeddings-cache/
+
+# Secrets
+*.pem
+*.key
+secrets/
+
+tmp/
+
+
+.hallmark/
+

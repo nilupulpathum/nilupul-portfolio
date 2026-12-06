@@ -1,0 +1,78 @@
+/* Hallmark · component: site header · genre: atmospheric · theme: Terminal · v2.0.0 */
+.header {
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 72px;
+}
+
+.mark {
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  font-stretch: var(--stretch-display);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  text-decoration: none;
+}
+
+.mark:hover {
+  color: var(--color-accent);
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: var(--color-ink-2);
+  font-size: var(--text-body);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-accent);
+}
+
+.link:focus-visible,
+.mark:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.link:active,
+.mark:active {
+  color: var(--color-accent);
+}
+
+.contact {
+  min-height: 40px;
+  padding: 0 0.875rem;
+  font-size: var(--text-meta);
+}
+
+@media (max-width: 620px) {
+  .inner {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    padding-block: 0.875rem;
+  }
+
+  .list {
+    gap: 1.125rem;
+  }
+
+  .list .contact {
+    display: none;
+  }
+}

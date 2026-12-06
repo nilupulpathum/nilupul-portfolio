@@ -1,0 +1,41 @@
+/* Hallmark · component: about · genre: atmospheric · theme: Terminal · v2.0.0 */
+.section {
+  padding-block: var(--section-gap-s) var(--section-gap);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.title {
+  font-size: var(--text-section);
+}
+
+.statement {
+  max-width: 30ch;
+  color: var(--color-ink-2);
+  font-size: var(--text-statement);
+  font-stretch: var(--stretch-display);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.cv {
+  margin-top: 1.5rem;
+  font-size: var(--text-meta);
+}
+
+@media (max-width: 60rem) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .statement {
+    max-width: 38ch;
+  }
+}

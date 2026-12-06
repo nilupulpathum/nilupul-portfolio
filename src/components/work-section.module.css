@@ -1,0 +1,27 @@
+/* Hallmark · component: work section · posture: Index · genre: atmospheric · theme: Terminal · v2.0.0 */
+.section {
+  padding-block: clamp(2rem, 3vh, 2.5rem) var(--section-gap-s);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.title {
+  font-size: var(--text-section);
+}
+
+.note {
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+}

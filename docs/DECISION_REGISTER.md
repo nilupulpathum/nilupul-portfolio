@@ -1,0 +1,58 @@
+# Decision Register
+
+| Decision | Confirmed value | Status |
+|---|---|---|
+| Theme | Hallmark Terminal-inspired | APPROVED |
+| Avatar | Glyph portrait of Nilupul | APPROVED |
+| Animation | Glyph + facial animation | APPROVED |
+| Avatar location | Homepage hero | APPROVED |
+| Direct controls | Visible beside portrait | APPROVED |
+| Input modes | Push-to-talk + continuous | APPROVED |
+| Language | English | APPROVED |
+| Accent | Natural Sri Lankan English | APPROVED |
+| Voice style | Natural + expressive | APPROVED |
+| Persona | Professional version of Nilupul | APPROVED |
+| Knowledge | Personal RAG + technical assistant | APPROVED |
+| Personal grounding | Strict | APPROVED |
+| RAG sources | Categories 1–6 | APPROVED |
+| Source visibility | Optional View Sources | APPROVED |
+| RAG updates | Semi-automatic with approval | APPROVED |
+| Visitor retention | None | APPROVED |
+| Infrastructure | Hybrid preferred | APPROVED |
+| Monthly budget | LKR 1,000 maximum | APPROVED |
+| Concurrency | 1–5 users | APPROVED |
+| Availability | Mostly available | APPROVED |
+| Hosting | Undecided | OPEN |
+| TTS | Sopro | APPROVED |
+| STT | To be proposed | OPEN |
+| LLM | To be proposed | OPEN |
+| Push-to-talk mechanics | To be shown in proposal | OPEN |
+| Project list | 3 initial projects | CONFIRMED |
+| CV | Hosted PDF, gated (Q-04 option B) | CONFIRMED |
+| Contact | Email link | APPROVED |
+
+## Phase 0 decisions (approved 2026-12-06)
+
+| ID | Decision | Value | Status |
+|---|---|---|---|
+| D-01 | Framework | Next.js App Router, TypeScript | APPROVED |
+| D-02 | Hosting | Cloudflare Pages + Oracle Always Free A1, Modal burst | APPROVED |
+| D-03 | LLM runtime | Hosted free API endpoint | APPROVED |
+| D-03a | LLM provider | Groq `openai/gpt-oss-120b`, ZDR on; Cloudflare Workers AI fallback | APPROVED |
+| D-04 | STT | faster-whisper distil-small.en int8, benchmarked against large-v3-turbo | APPROVED |
+| D-05 | Embeddings | bge-small-en-v1.5, 384-dim | APPROVED |
+| D-06 | Vector store | sqlite-vec + SQLite FTS5 hybrid retrieval | APPROVED |
+| D-07 | Transport | WebSocket, HTTP fallback | APPROVED |
+| D-08 | Push-to-talk | Tap-to-toggle with VAD auto-end; press-and-hold secondary; Space / Escape | APPROVED |
+| D-09 | Conversation memory | Stateless across turns | APPROVED |
+| D-10 | Hero sentence | "Computer Science undergraduate in Colombo, building software and writing down what I learn." | APPROVED |
+| D-11 | AI disclosure | Agent direction, wording drafted in design.md | APPROVED |
+| D-12 | GitHub access | Read-only fine-grained token, server-side, contribution graph via GraphQL, 6h cache | APPROVED |
+| D-13 | Portrait use | Full head-and-shoulders crop for glyph rendering | APPROVED |
+| D-14 | Voice script | To be supplied before recording | APPROVED |
+| D-15 | Project case-study content | Deferred to a later iteration | DEFERRED |
+| D-16 | GitHub figures scope | Minimal: repo count, 12-month grid, streak; stale cache with timestamp; builds without a token | APPROVED |
+
+D-03 supersedes AGENTS.md §6 "Internet access: not allowed" only for the LLM call itself;
+all other constraints (no web search, no browsing, no retrieval from the internet) still hold.
+D-03 also amends the privacy statement: visitor question text leaves the server to the provider.

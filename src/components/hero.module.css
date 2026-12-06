@@ -1,0 +1,107 @@
+/* Hallmark · component: hero · posture: Stage · genre: atmospheric · theme: Terminal · v2.0.0 */
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 72px);
+  padding-block: clamp(2rem, 5vh, 3.5rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--gutter);
+  align-items: center;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.line {
+  width: 100%;
+  max-width: 45ch;
+  color: var(--color-ink-2);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.actions a:active {
+  transform: translateY(1px);
+}
+
+.facts {
+  display: grid;
+  width: 100%;
+  margin: 0.5rem 0 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.facts dt {
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--color-ink-2);
+  font-size: var(--text-meta);
+}
+
+.visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait {
+  --art-height: clamp(430px, 66svh, 760px);
+  height: var(--art-height);
+  width: calc(var(--art-height) * 130 / 151.7);
+}
+
+@media (max-width: 60rem) {
+  .hero {
+    min-height: 0;
+    padding-block: clamp(2rem, 6vh, 3rem) 3rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .copy {
+    max-width: 45ch;
+  }
+
+  .visual {
+    justify-content: flex-start;
+  }
+
+  .portrait {
+    width: min(100%, 26rem);
+    height: calc(min(100%, 26rem) * 151.7 / 130);
+  }
+}

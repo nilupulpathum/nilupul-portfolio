@@ -1,0 +1,20 @@
+/* Hallmark · component: page head · genre: atmospheric · theme: Terminal · v2.0.0 */
+.head {
+  padding-block: clamp(3rem, 8vh, 5rem) var(--section-gap);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.title {
+  max-width: 20ch;
+}
+
+.note {
+  max-width: 48ch;
+  color: var(--color-ink-2);
+  font-size: var(--text-lead);
+}

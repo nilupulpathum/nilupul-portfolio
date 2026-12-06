@@ -1,0 +1,2 @@
+Place the approved CV PDF here as `nilupul-pathum.pdf`.
+Nothing is linked until that file exists (see `src/lib/cv.ts`).

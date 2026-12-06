@@ -1,0 +1,36 @@
+/* Hallmark · component: glyph portrait · genre: atmospheric · theme: Terminal · v2.0.0 */
+.art {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 130 / 151.7;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display);
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--glyph-2);
+  font-family: var(--font-display);
+  /* one cell wide: 130 columns across the box, Martian Mono advance ≈ 0.645em */
+  font-size: calc(100cqw / 130 / 0.645);
+  font-weight: 400;
+  line-height: 1.19;
+  letter-spacing: 0;
+  white-space: pre;
+  user-select: none;
+}
+
+.art[data-drawn="true"] .fallback {
+  display: none;
+}

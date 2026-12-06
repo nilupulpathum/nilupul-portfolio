@@ -1,0 +1,17 @@
+# Feedback Log
+
+| ID | Date | Slice | Feedback | Result |
+|---|---|---|---|---|
+| F-01 | 2026-12-06 | Phase 0 blueprint | Approved with one change: LLM uses a hosted free API endpoint instead of an offline model. Hero sentence A. AI disclosure wording left to the agent. GitHub read-only token. Case studies deferred. Voice script requested. Portrait crop confirmed. | ACCEPTED |
+| F-02 | 2026-12-06 | M1.1 + M1.2 — scaffold, glyph pipeline, Stage hero | Portrait tone treatment accepted as built. `puppeteer-core` approved as a dev dependency so Hallmark's render tier runs. Render tier found and fixed one Floor gate (skip link hung 9999px left); now clean at hero and page stage. | ACCEPTED |
+| F-03 | 2026-12-06 | M1.2 — glyph portrait behaviour | Portrait called not good enough, with Hallmark Terminal's live hare art as the reference. Renderer rebuilt to match it: text-derived characters, per-level font scale and weight, ragged spark arrival, elliptical heat flare. Hover flare no longer survives the cursor, and its reach tripled. | ACCEPTED |
+| F-04 | 2026-12-06 | M1.3 — About, work index, contact band, `/work` and `/journal` | First pass: five sections on the homepage, no nav 404s, page-stage gate clean (the 77 section-count warning is gone). Type scale raised so h2 sits at 49px; CV still unpublished (Q-04). | AWAITING REVIEW |
+| F-04.1 | 2026-12-06 | M1.3 revision — heads back down, CV option B | Heads return to 20–24px captions; mass carried by the about statement, index rows and email line instead (waiver 78). CV: option B — gated link in About, live only when `public/cv/nilupul-pathum.pdf` exists. | ACCEPTED |
+| F-05 | 2026-12-06 | M1.4 — GitHub figures, privacy amendment | Minimal figures (Q1 A), stale cache with timestamp (Q2 A), token flow as described, privacy text as drafted. Section between work index and About; builds and renders without a token. | ACCEPTED |
+
+## F-01 consequences
+
+- AGENTS.md §6 "offline LLM" is superseded by D-03.
+- Privacy statement must name the LLM provider and stop claiming that no text leaves the server.
+- The "no internet" rule still holds: no web search, no browsing, approved RAG sources only.
+- Free-tier limits become a capacity constraint: short answers, server-side proxy, provider fallback.
