@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developers.cloudflare.com/schemas/config-file.json",
+  "name": "nilupul-portfolio",
+  "compatibility_date": "2026-11-01",
+  "main": ".open-next/worker.js",
+  "observability": {
+    "enabled": true
+  }
+}

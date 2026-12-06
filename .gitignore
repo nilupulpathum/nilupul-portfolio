@@ -22,6 +22,9 @@ assets/voice/*
 # Private portrait source — only the generated glyph grid is published
 assets/avatar/source-portrait.png
 
+# Staging copies of the CV — the published file lives at public/cv/
+assets/cv/*.pdf
+
 # Visitor data
 visitor-audio/
 visitor-transcripts/

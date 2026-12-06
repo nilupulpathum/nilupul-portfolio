@@ -36,7 +36,7 @@
 | ID | Decision | Value | Status |
 |---|---|---|---|
 | D-01 | Framework | Next.js App Router, TypeScript | APPROVED |
-| D-02 | Hosting | Cloudflare Pages + Oracle Always Free A1, Modal burst | APPROVED |
+| D-02 | Hosting | Cloudflare Pages + Oracle Always Free A1 (2 OCPU/12 GB per late-2026 limits), Modal burst | APPROVED |
 | D-03 | LLM runtime | Hosted free API endpoint | APPROVED |
 | D-03a | LLM provider | Groq `openai/gpt-oss-120b`, ZDR on; Cloudflare Workers AI fallback | APPROVED |
 | D-04 | STT | faster-whisper distil-small.en int8, benchmarked against large-v3-turbo | APPROVED |
@@ -52,6 +52,7 @@
 | D-14 | Voice script | To be supplied before recording | APPROVED |
 | D-15 | Project case-study content | Deferred to a later iteration | DEFERRED |
 | D-16 | GitHub figures scope | Minimal: repo count, 12-month grid, streak; stale cache with timestamp; builds without a token | APPROVED |
+| D-17 | Hosting execution | OpenNext adapter to Cloudflare Workers (Git integration); Oracle A1 baseline now, backend in Phase 2 | APPROVED |
 
 D-03 supersedes AGENTS.md §6 "Internet access: not allowed" only for the LLM call itself;
 all other constraints (no web search, no browsing, no retrieval from the internet) still hold.

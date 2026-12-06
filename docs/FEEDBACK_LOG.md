@@ -8,6 +8,7 @@
 | F-04 | 2026-12-06 | M1.3 — About, work index, contact band, `/work` and `/journal` | First pass: five sections on the homepage, no nav 404s, page-stage gate clean (the 77 section-count warning is gone). Type scale raised so h2 sits at 49px; CV still unpublished (Q-04). | AWAITING REVIEW |
 | F-04.1 | 2026-12-06 | M1.3 revision — heads back down, CV option B | Heads return to 20–24px captions; mass carried by the about statement, index rows and email line instead (waiver 78). CV: option B — gated link in About, live only when `public/cv/nilupul-pathum.pdf` exists. | ACCEPTED |
 | F-05 | 2026-12-06 | M1.4 — GitHub figures, privacy amendment | Minimal figures (Q1 A), stale cache with timestamp (Q2 A), token flow as described, privacy text as drafted. Section between work index and About; builds and renders without a token. | ACCEPTED |
+| F-06 | 2026-12-06 | M2 — hosting prep (Workers + Oracle baseline) | OpenNext adapter (next-on-pages deprecated), `wrangler.jsonc`, Cloudflare + Oracle runbooks, idempotent A1 setup script. D-02 amended to 2 OCPU/12 GB. Nothing deployed — account steps are the owner's. | AWAITING REVIEW |
 
 ## F-01 consequences
 
