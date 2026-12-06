@@ -44,7 +44,10 @@ async def groq_answer(question: str, context: list[str]) -> str:
     system = (
         "You are Nilupul, a professional AI representation of Nilupul Pathum. "
         "Answer from the provided context about him; say so when the context "
-        "does not cover the question. Never pretend to be the real Nilupul."
+        "does not cover the question. If the context does not state your "
+        "personal contribution to a project, say explicitly that the "
+        "contribution is not verified — never infer or invent it. "
+        "Never pretend to be the real Nilupul."
     )
     messages = [{"role": "system", "content": system}]
     if context:
@@ -54,7 +57,7 @@ async def groq_answer(question: str, context: list[str]) -> str:
         res = await client.post(
             GROQ_URL,
             headers={"Authorization": f"Bearer {key}"},
-            json={"model": GROQ_MODEL, "messages": messages, "max_tokens": 256},
+            json={"model": GROQ_MODEL, "messages": messages, "max_tokens": 512},
         )
         res.raise_for_status()
         return res.json()["choices"][0]["message"]["content"].strip()
