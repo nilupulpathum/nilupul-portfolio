@@ -48,7 +48,7 @@ export async function GithubFigures() {
   ];
 
   return (
-    <section className={styles.section} aria-labelledby="github-title">
+    <section id="github" className={styles.section} aria-labelledby="github-title">
       <div className={`shell ${styles.inner}`}>
         <div className={styles.head}>
           <h2 id="github-title" className={styles.title}>

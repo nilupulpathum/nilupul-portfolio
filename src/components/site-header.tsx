@@ -5,6 +5,7 @@ import styles from "./site-header.module.css";
 const nav = [
   { href: "/work", label: "Work" },
   { href: "/journal", label: "Journal" },
+  { href: "/terminal", label: "Terminal" },
   { href: "/#about", label: "About" },
 ];
 

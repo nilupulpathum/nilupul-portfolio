@@ -1,5 +1,16 @@
 # Quality and Acceptance Requirements
 
+## Gate scope (D-21)
+
+Strict `sloplint --render` gates run on `/` — the composed marketing
+page the design system describes. Route pages (`/work`, `/journal`,
+`/terminal`, `/now`) are verified by HTTP 200, zero horizontal
+overflow at desktop and mobile widths, and screenshot review. Their
+compact heads trip homepage-composition rules (thin first screen) by
+design; filling a route head to a full screen would be worse design,
+and waivers cannot be scoped per URL. Fixing genuine route findings
+(input contrast, control heights) still applies — see F-10.
+
 Test:
 - Responsive design.
 - Mobile layout.

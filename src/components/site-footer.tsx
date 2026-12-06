@@ -4,6 +4,8 @@ import styles from "./site-footer.module.css";
 const links = [
   { href: profile.github, label: "GitHub" },
   { href: profile.linkedin, label: "LinkedIn" },
+  { href: "/terminal", label: "Terminal" },
+  { href: "/now", label: "Now" },
   { href: `mailto:${profile.email}`, label: profile.email },
 ];
 
@@ -15,13 +17,19 @@ export function SiteFooter() {
           {profile.name} · {profile.location}
         </p>
         <ul className={styles.list}>
-          {links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} rel="me noopener" target="_blank">
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {links.map((link) =>
+            link.href.startsWith("/") ? (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ) : (
+              <li key={link.href}>
+                <a href={link.href} rel="me noopener" target="_blank">
+                  {link.label}
+                </a>
+              </li>
+            ),
+          )}
         </ul>
       </div>
     </footer>

@@ -47,7 +47,9 @@ Change it on purpose; the file is the rule.
 - GitHub figures: h2 caption left, cache status right, then three stat blocks (public repositories, 12-month contributions, longest day streak) in `--text-display-s` over hairline rules, then the 53-week contribution grid in accent quartiles. Numbers are live from GraphQL with a 6h cache; without a token the blocks hold "—" and the status line says so. Under 40rem the grid keeps the most recent 26 weeks.
 - About: h2 in a 3fr column as a small caption, the approved 35-word introduction in the 9fr column at `--text-statement`, 30ch measure. The statement is the section's mass; the label stays quiet.
 - Contact: a small "Contact" caption, then the address itself as a `--text-display-s` line that carries the section. The local part and the domain sit in separate text nodes with a `<wbr>` between, so it breaks after the `@` and never mid-token; below 40rem it steps down to 5vw. One primary "Write to me" control, then a hairline row of three secondary links at meta size.
-- Route pages (/work, /journal): h1 at display scale, one line of context at lead size, section gap under. Journal shows a single honest empty state.
+- Route pages (/work, /journal, /terminal, /now): h1 at display scale, one line of context at lead size, section gap under. Journal shows a single honest empty state.
+- Interactive terminal (/terminal): a safe command interface on site data — output log plus `›` input, no window chrome, never a shell. Full set: help, about, work, project, github, journal, now, contact, cv, ask (RAG-backed, honest offline), clear.
+- Now (/now): dated entries of what is being explored, each line owner-corrected before it counts as final.
 
 ## Copy rules found while building
 - "Pending" over "in preparation": D-15 defers the work, it does not promise it is underway.
