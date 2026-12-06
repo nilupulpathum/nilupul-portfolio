@@ -25,6 +25,10 @@ assets/avatar/source-portrait.png
 # Staging copies of the CV — the published file lives at public/cv/
 assets/cv/*.pdf
 
+# Local Python venvs and model caches
+backend/.venv/
+backend/models/
+
 # Visitor data
 visitor-audio/
 visitor-transcripts/

@@ -1,0 +1,132 @@
+"""Local avatar loop (Phase 2, P2.1 skeleton).
+
+Transport: WebSocket /talk (D-07). STT: faster-whisper distil-small.en
+int8 (D-04). LLM: Groq gpt-oss-120b via server-side proxy (D-03a).
+RAG (D-05/D-06) and Sopro TTS arrive in later slices; their seams are
+stubbed here so the loop shape is reviewable now.
+
+Run: backend/.venv/Scripts/python backend/server.py
+"""
+from __future__ import annotations
+
+import json
+import os
+from typing import Any
+
+import httpx
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.responses import JSONResponse
+
+STT_MODEL = "distil-small.en"
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "openai/gpt-oss-120b"
+
+app = FastAPI(title="nilupul-avatar-loop")
+_state: dict[str, Any] = {"stt": None}
+
+
+def get_stt():
+    """Lazy-load so /healthz answers without pulling the model."""
+    if _state["stt"] is None:
+        from faster_whisper import WhisperModel
+
+        _state["stt"] = WhisperModel(STT_MODEL, device="cpu", compute_type="int8")
+    return _state["stt"]
+
+
+async def groq_answer(question: str, context: list[str]) -> str:
+    """Server-side Groq call. Visitor question text leaves the machine
+    for the provider (D-03a, PRIVACY_SECURITY.md); nothing else does."""
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        return "GROQ_API_KEY is not set in this environment."
+    system = (
+        "You are Nilupul, a professional AI representation of Nilupul Pathum. "
+        "Answer from the provided context about him; say so when the context "
+        "does not cover the question. Never pretend to be the real Nilupul."
+    )
+    messages = [{"role": "system", "content": system}]
+    if context:
+        messages.append({"role": "system", "content": "Context:\n" + "\n".join(context)})
+    messages.append({"role": "user", "content": question})
+    async with httpx.AsyncClient(timeout=30.0) as client:
+        res = await client.post(
+            GROQ_URL,
+            headers={"Authorization": f"Bearer {key}"},
+            json={"model": GROQ_MODEL, "messages": messages, "max_tokens": 256},
+        )
+        res.raise_for_status()
+        return res.json()["choices"][0]["message"]["content"].strip()
+
+
+async def retrieve(_question: str) -> list[str]:
+    """P2.2: bge-small-en-v1.5 + sqlite-vec/FTS5 hybrid over the approved
+    manifest. Empty until the manifest is approved and indexed."""
+    return []
+
+
+@app.get("/healthz")
+async def healthz() -> dict[str, Any]:
+    return {
+        "ok": True,
+        "stt_loaded": _state["stt"] is not None,
+        "groq_key": bool(os.environ.get("GROQ_API_KEY")),
+        "rag": False,
+        "tts": False,
+    }
+
+
+@app.post("/api/answer")
+async def answer(payload: dict[str, Any]) -> JSONResponse:
+    question = str(payload.get("question", "")).strip()
+    if not question:
+        return JSONResponse({"error": "empty question"}, status_code=400)
+    context = await retrieve(question)
+    try:
+        return JSONResponse({"answer": await groq_answer(question, context)})
+    except httpx.HTTPError as exc:
+        return JSONResponse({"error": f"groq failed: {exc}"}, status_code=502)
+
+
+@app.websocket("/talk")
+async def talk(socket: WebSocket) -> None:
+    """Text frames carry JSON {type: text, text}; binary frames carry
+    16kHz mono PCM to transcribe. Replies are JSON {type, ...}."""
+    await socket.accept()
+    await socket.send_text(json.dumps({"type": "ready"}))
+    try:
+        while True:
+            message = await socket.receive()
+            if "text" in message and message["text"] is not None:
+                try:
+                    frame = json.loads(message["text"])
+                except json.JSONDecodeError:
+                    await socket.send_text(json.dumps({"type": "error", "error": "bad frame"}))
+                    continue
+                if frame.get("type") != "text" or not str(frame.get("text", "")).strip():
+                    await socket.send_text(json.dumps({"type": "error", "error": "bad frame"}))
+                    continue
+                question = str(frame["text"]).strip()
+                context = await retrieve(question)
+                try:
+                    reply = await groq_answer(question, context)
+                except httpx.HTTPError as exc:
+                    reply = f"groq failed: {exc}"
+                await socket.send_text(json.dumps({"type": "answer", "text": reply}))
+            elif "bytes" in message and message["bytes"] is not None:
+                try:
+                    segments, _ = get_stt().transcribe(message["bytes"])
+                    transcript = "".join(s.text for s in segments).strip()
+                except Exception as exc:  # model missing, bad audio, etc.
+                    transcript = ""
+                    await socket.send_text(json.dumps({"type": "error", "error": f"stt failed: {exc}"}))
+                    continue
+                await socket.send_text(json.dumps({"type": "transcript", "text": transcript}))
+    except WebSocketDisconnect:
+        return
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8100, log_level="info")
