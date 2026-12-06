@@ -9,6 +9,7 @@ Run: backend/.venv/Scripts/python backend/server.py
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 from typing import Any
@@ -65,6 +66,29 @@ async def retrieve(_question: str) -> list[str]:
     return []
 
 
+def transcribe_pcm(pcm: bytes, sample_rate: int = 16000) -> str:
+    """Wrap raw 16-bit mono PCM in a WAV container (what the WS contract
+    specifies) and transcribe it from a temp file."""
+    import tempfile
+    import wave
+
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+        path = tmp.name
+    try:
+        with wave.open(path, "wb") as wav:
+            wav.setnchannels(1)
+            wav.setsampwidth(2)
+            wav.setframerate(sample_rate)
+            wav.writeframes(pcm)
+        segments, _ = get_stt().transcribe(path)
+        return "".join(s.text for s in segments).strip()
+    finally:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+
 @app.get("/healthz")
 async def healthz() -> dict[str, Any]:
     return {
@@ -114,11 +138,11 @@ async def talk(socket: WebSocket) -> None:
                     reply = f"groq failed: {exc}"
                 await socket.send_text(json.dumps({"type": "answer", "text": reply}))
             elif "bytes" in message and message["bytes"] is not None:
+                # STT is CPU-bound and blocking: keep it off the event loop
+                # so keepalive pings are always answered.
                 try:
-                    segments, _ = get_stt().transcribe(message["bytes"])
-                    transcript = "".join(s.text for s in segments).strip()
+                    transcript = await asyncio.to_thread(transcribe_pcm, message["bytes"])
                 except Exception as exc:  # model missing, bad audio, etc.
-                    transcript = ""
                     await socket.send_text(json.dumps({"type": "error", "error": f"stt failed: {exc}"}))
                     continue
                 await socket.send_text(json.dumps({"type": "transcript", "text": transcript}))

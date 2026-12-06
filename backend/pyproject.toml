@@ -6,6 +6,10 @@ dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
   "faster-whisper>=1.0",
+  # faster-whisper 1.2.1 passes metadata_errors to av.open(), a kwarg
+  # PyAV 19 removed (upstream PR SYSTRAN/faster-whisper#1495 pending
+  # release). Revisit the upper bound after the next faster-whisper.
+  "av>=11,<19",
   "fastembed>=0.3",
   "httpx>=0.27",
 ]
