@@ -71,12 +71,14 @@
 
 .visual {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.5rem;
 }
 
 .portrait {
-  --art-height: clamp(430px, 66svh, 760px);
+  --art-height: clamp(380px, 52svh, 600px);
   height: var(--art-height);
   width: calc(var(--art-height) * 130 / 151.7);
 }

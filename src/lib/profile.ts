@@ -22,4 +22,4 @@ export const heroSentence =
 
 /** AI disclosure. Approved as D-11. */
 export const disclosure =
-  "Nilupul is an AI representation. The voice is generated from his own recordings, and answers about him are limited to published material.";
+  "Nilupul is an AI representation. Voice generated from his own recordings; answers about him limited to published material.";

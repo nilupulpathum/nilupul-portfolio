@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AvatarPanel } from "@/components/avatar-panel";
 import { GlyphPortrait } from "@/components/glyph-portrait";
 import { glyphCols, glyphLevels, glyphRatio, glyphRows } from "@/data/glyph-portrait";
 import { heroSentence, profile } from "@/lib/profile";
@@ -48,6 +49,7 @@ export function Hero() {
             text={profile.introduction}
             caption="Glyph portrait of Nilupul, printed from his own photograph."
           />
+          <AvatarPanel />
         </div>
       </div>
     </section>

@@ -1,0 +1,115 @@
+/* Hallmark · component: avatar panel · genre: atmospheric · theme: Terminal · v2.0.0 */
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.status {
+  min-height: 1.5em;
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.talk,
+.mode {
+  min-height: 48px;
+}
+
+.captions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.heard,
+.said {
+  margin: 0;
+  color: var(--color-ink-2);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+.who {
+  display: block;
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+}
+
+.sources {
+  font-size: var(--text-meta);
+}
+
+.sources summary {
+  color: var(--color-ink-2);
+  cursor: pointer;
+}
+
+.sources summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.sources ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--color-muted);
+}
+
+.fallback {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.fallback .btn {
+  min-height: 48px;
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 0.875rem;
+  border: var(--rule-hair) solid var(--color-ink-2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.voice,
+.disclosure {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  line-height: 1.6;
+}

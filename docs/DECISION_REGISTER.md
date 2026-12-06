@@ -54,6 +54,7 @@
 | D-16 | GitHub figures scope | Minimal: repo count, 12-month grid, streak; stale cache with timestamp; builds without a token | APPROVED |
 | D-17 | Hosting execution | OpenNext adapter to Cloudflare Workers (Git integration); Oracle A1 baseline now, backend in Phase 2 | DEFERRED |
 | D-18 | RAG manifest (P2.2) | Index site-profile.json, public CV, GitHub public info. Project docs excluded until owner verifies each claim; avatar says so when asked | APPROVED |
+| D-19 | Avatar panel placement | Hero-integrated: controls + captions dock under the existing hero portrait; one face, no duplicate section | APPROVED |
 
 D-03 supersedes AGENTS.md §6 "Internet access: not allowed" only for the LLM call itself;
 all other constraints (no web search, no browsing, no retrieval from the internet) still hold.

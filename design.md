@@ -35,11 +35,11 @@ Change it on purpose; the file is the rule.
 
 ## Layout
 - Container 1440px, gutter 64px, 12 columns, 32px gap.
-- Hero: Stage. Text on 1–5, glyph portrait on 6–12 at ~68% screen height.
-- Sections: hero · avatar panel · work index · GitHub figures · about · journal+now · contact · footer.
+- Hero: Stage. Text on 1–5, glyph portrait on 6–12 at ~52svh, avatar controls docked under the portrait (D-19: one face, no duplicate section; portrait steps down from 68 so hero, panel included, holds one screen).
+- Sections: hero (with avatar controls) · work index · GitHub figures · about · journal+now · contact · footer.
 - No radius, no card, no shadow. Structure is hairlines and three lightness steps.
 - Type runs on one ladder: 60 display → 24 section head → 44 statement → 36 index item → 15 body → 13 meta. Section heads stay small by choice (F-04.1); the statement, the index rows and the email address carry the scale, and gate 78 is waived on those grounds.
-- Section rhythm: 64 / 96 / 112 per side, so measured content gaps at 1440 land at 149 · 143 · 163 · 192 across hero, work, GitHub, about and contact. Every gap is over the 120px floor and no two are equal, which is what keeps the page from marching.
+- Section rhythm: 64 / 96 / 112 per side, so measured content gaps at 1440 land at 141 · 143 · 163 · 195 across hero, work, GitHub, about and contact. Every gap is over the 120px floor and no two are equal, which is what keeps the page from marching.
 - Body is a flex column: short pages hold the footer on the bottom edge instead of leaving a dead half-screen under it.
 
 ## Sections
@@ -73,9 +73,16 @@ Change it on purpose; the file is the rule.
 - Cursor: an ellipse 7 cells wide by 3.5 tall lights up to accent at its core, brightens the ramp two steps outside it, and carries noise characters where the heat is mid-range. Heat decays by 0.9 per frame.
 - The whole plate is repainted every animating frame. Glyphs overhang their cells, so a partial repaint leaves seams, stale spark glyphs and a hot ring that survives the cursor — the failure the first build shipped.
 
+## Avatar conversation (P2.3)
+- Controls dock under the hero portrait: tap-to-toggle talk (D-08), continuous toggle, text fallback, captions, stop, "View sources", disclosure. No second portrait anywhere.
+- Push-to-talk: tap toggles, trailing quiet (1.2s energy VAD, interim until Silero evaluation) ends the turn, press-and-hold is secondary, Escape stops. Mic permission follows the tap; audio lives in memory, is sent once, never stored.
+- Continuous: 30s window starts after each answer, any turn resets it, expiry ends silently. Mic locks while Nilupul speaks.
+- Speech output arrives with the owner's samples; until then captions carry every reply and the panel says so. Pause/resume belong to playback and land with TTS.
+- State changes swap instantly — no fades, per Motion.
+
 ## Copy
-- Disclosure: "Nilupul is an AI representation. The voice is generated from his own
-  recordings, and answers about him are limited to published material."
+- Disclosure: "Nilupul is an AI representation. Voice generated from his own
+  recordings; answers about him limited to published material."
 
 ## Exports
 - Tokens live in `src/app/globals.css` (`:root`), named by role, loaded once by `src/app/layout.tsx`.

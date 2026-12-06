@@ -63,16 +63,23 @@ async def groq_answer(question: str, context: list[str]) -> str:
         return res.json()["choices"][0]["message"]["content"].strip()
 
 
-async def retrieve(_question: str) -> list[str]:
-    """P2.2: bge-small-en-v1.5 + sqlite-vec/FTS5 hybrid over the D-18
-    manifest. Import is lazy so the loop starts without the index."""
-    try:
-        from rag import retrieve as rag_retrieve
+def rag_hits(question: str) -> list[dict[str, str]]:
+    """Direct RAG hits (lazy import keeps loop startup light)."""
+    from rag import retrieve as rag_retrieve
 
-        hits = await asyncio.to_thread(rag_retrieve, _question)
-        return [f"[{hit['source']}] {hit['text']}" for hit in hits]
-    except Exception:
-        return []
+    return rag_retrieve(question)
+
+
+def context_of(hits: list[dict[str, str]]) -> list[str]:
+    return [f"[{hit['source']}] {hit['text']}" for hit in hits]
+
+
+def sources_of(hits: list[dict[str, str]]) -> list[str]:
+    seen: list[str] = []
+    for hit in hits:
+        if hit["source"] not in seen:
+            seen.append(hit["source"])
+    return seen
 
 
 def transcribe_pcm(pcm: bytes, sample_rate: int = 16000) -> str:
@@ -117,11 +124,15 @@ async def answer(payload: dict[str, Any]) -> JSONResponse:
     question = str(payload.get("question", "")).strip()
     if not question:
         return JSONResponse({"error": "empty question"}, status_code=400)
-    context = await retrieve(question)
     try:
-        return JSONResponse({"answer": await groq_answer(question, context)})
+        hits = await asyncio.to_thread(rag_hits, question)
+    except Exception:
+        hits = []
+    try:
+        reply = await groq_answer(question, context_of(hits))
     except httpx.HTTPError as exc:
         return JSONResponse({"error": f"groq failed: {exc}"}, status_code=502)
+    return JSONResponse({"answer": reply, "sources": sources_of(hits)})
 
 
 @app.websocket("/talk")
@@ -143,12 +154,17 @@ async def talk(socket: WebSocket) -> None:
                     await socket.send_text(json.dumps({"type": "error", "error": "bad frame"}))
                     continue
                 question = str(frame["text"]).strip()
-                context = await retrieve(question)
                 try:
-                    reply = await groq_answer(question, context)
+                    hits = await asyncio.to_thread(rag_hits, question)
+                except Exception:
+                    hits = []
+                try:
+                    reply = await groq_answer(question, context_of(hits))
                 except httpx.HTTPError as exc:
                     reply = f"groq failed: {exc}"
-                await socket.send_text(json.dumps({"type": "answer", "text": reply}))
+                await socket.send_text(
+                    json.dumps({"type": "answer", "text": reply, "sources": sources_of(hits)})
+                )
             elif "bytes" in message and message["bytes"] is not None:
                 # STT is CPU-bound and blocking: keep it off the event loop
                 # so keepalive pings are always answered.

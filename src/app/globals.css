@@ -177,6 +177,13 @@ a:active {
   color: var(--color-accent);
 }
 
+.btn:disabled {
+  border-color: var(--color-rule-2);
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;

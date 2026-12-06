@@ -1,6 +1,6 @@
 /* Hallmark · component: work section · posture: Index · genre: atmospheric · theme: Terminal · v2.0.0 */
 .section {
-  padding-block: clamp(2rem, 3vh, 2.5rem) var(--section-gap-s);
+  padding-block: var(--section-gap) var(--section-gap-s);
 }
 
 .inner {
