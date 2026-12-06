@@ -9,6 +9,7 @@
 | F-04.1 | 2026-12-06 | M1.3 revision — heads back down, CV option B | Heads return to 20–24px captions; mass carried by the about statement, index rows and email line instead (waiver 78). CV: option B — gated link in About, live only when `public/cv/nilupul-pathum.pdf` exists. | ACCEPTED |
 | F-05 | 2026-12-06 | M1.4 — GitHub figures, privacy amendment | Minimal figures (Q1 A), stale cache with timestamp (Q2 A), token flow as described, privacy text as drafted. Section between work index and About; builds and renders without a token. | ACCEPTED |
 | F-06 | 2026-12-06 | M2 — hosting prep (Workers + Oracle baseline) | Prep committed and verified; execution DEFERRED per owner direction: build everything locally first, host after. Runbooks parked in `infra/`. | DEFERRED |
+| F-07 | 2026-12-06 | P2.1 — local avatar loop | WS `/talk` + HTTP `/api/answer` live on :8100; STT distil-small.en runs end-to-end; Groq honest without key. Two real bugs found and fixed (raw-bytes transcribe, blocking STT, av19 pin). | AWAITING REVIEW |
 
 ## F-01 consequences
 
