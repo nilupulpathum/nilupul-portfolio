@@ -68,6 +68,8 @@ export async function pcm16(context: AudioContext, recording: Blob) {
 type Turn = {
   signal: AbortSignal;
   context: AudioContext | null;
+  /** When false the server is never asked for audio; replies stay text-only. */
+  speak: boolean;
   onQuestion: (text: string) => void;
   onAnswer: (text: string, sources: string[]) => void;
   onPlayback: (analyser: AnalyserNode) => void;
@@ -98,7 +100,7 @@ export async function converse(input: string | ArrayBuffer, turn: Turn) {
       };
       function ask(text: string) {
         turn.onQuestion(text);
-        socket.send(JSON.stringify({ type: "text", text, speak: Boolean(context) }));
+        socket.send(JSON.stringify({ type: "text", text, speak: Boolean(context) && turn.speak }));
       }
       async function queueClip(data: ArrayBuffer) {
         if (!context) throw new Error();
@@ -143,7 +145,7 @@ export async function converse(input: string | ArrayBuffer, turn: Turn) {
             case "answer":
               answered = true;
               turn.onAnswer(frame.text, frame.sources ?? []);
-              if (!context) resolve();
+              if (!context || !turn.speak) resolve();
               break;
             case "done":
               resolve();

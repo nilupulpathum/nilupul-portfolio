@@ -25,6 +25,8 @@ type Session = {
 export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | null) => void }) {
   const [phase, setPhase] = useState<keyof typeof statuses>("idle");
   const [continuous, setContinuous] = useState(false);
+  const [speechOn, setSpeechOn] = useState(true);
+  const speechOnRef = useRef(true);
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [sources, setSources] = useState<string[]>([]);
@@ -120,11 +122,12 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
         await converse(input, {
           signal,
           context,
+          speak: speechOnRef.current,
           onQuestion: setQuestion,
           onAnswer: (reply, references) => {
             setAnswer(reply);
             setSources(references);
-            setPhase("loading");
+            if (speechOnRef.current) setPhase("loading");
           },
           onPlayback: (node) => {
             onPlayback(node);
@@ -146,6 +149,12 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
     } finally {
       stream?.getTracks().forEach((track) => track.stop());
     }
+  }
+
+  function toggleSpeech() {
+    const next = !speechOnRef.current;
+    speechOnRef.current = next;
+    setSpeechOn(next);
   }
 
   async function togglePause() {
@@ -212,6 +221,15 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
           aria-pressed={continuous}
         >
           {continuous ? "End continuous" : "Start continuous"}
+        </button>
+        <button
+          type="button"
+          className={`btn btn--secondary ${styles.mode}`}
+          onClick={toggleSpeech}
+          aria-pressed={speechOn}
+          title={speechOn ? "Avatar replies will be spoken aloud" : "Avatar replies stay text-only"}
+        >
+          {speechOn ? "Voice on" : "Voice off"}
         </button>
         {playing && (
           <button type="button" className={`btn btn--secondary ${styles.mode}`} onClick={togglePause}>
