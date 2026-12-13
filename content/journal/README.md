@@ -30,8 +30,11 @@ built site.
    approved by Nilupul before publication, and must never
    invent experiences, achievements, or metrics.
 5. Publish: set `draft: true` to `false` (or remove the line),
-   commit, rebuild/redeploy. To unpublish, set it back to
-   `true` — or prefix the filename with `_`.
+   run `npm run journal:export` (regenerates `entries.json` —
+   Workers has no filesystem, so entries ship as bundled data),
+   commit the `.md` **and** `entries.json` together, then
+   push/redeploy. To unpublish, set it back to `true`,
+   re-export, commit — or prefix the filename with `_`.
 
 ## Rules the build enforces
 

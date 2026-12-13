@@ -11,6 +11,7 @@
     "glyph": "node scripts/make-glyph-portrait.mjs",
     "sloplint": "node scripts/sloplint.mjs",
     "rag:export": "node scripts/export-rag-case-studies.mjs",
+    "journal:export": "node scripts/export-journal.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",

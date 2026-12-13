@@ -1,0 +1,8 @@
+{
+  "_meta": {
+    "generatedFrom": "content/journal/*.md (published entries only)",
+    "generator": "scripts/export-journal.mjs (npm run journal:export)",
+    "note": "Generated file — edit the .md sources instead, then re-run the exporter."
+  },
+  "entries": []
+}

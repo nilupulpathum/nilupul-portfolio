@@ -84,6 +84,10 @@ owner-supplied/approved and never invent facts. Journal is RAG
 category 5 but joins the avatar index only by deliberate reindex after
 publication. Zero new dependencies: subset renderer in src/lib/markdown.ts
 (HTML-escaped first; http/https/mailto/relative links only).
+Amended 2026-12-13 after first Workers deploy: runtime fs reads 500 on
+Workers, so entries are exported to content/journal/entries.json
+(`npm run journal:export`) and bundled as data; cv.ts likewise drops its
+runtime fs probe (PDF presence is a committed-repo fact).
 
 ## D-24 — Live project demonstrations discarded (owner, 2026-12-13)
 
