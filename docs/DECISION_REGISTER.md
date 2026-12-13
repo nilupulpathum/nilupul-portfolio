@@ -72,3 +72,22 @@ default remains `troy` when `GROQ_TTS_VOICE` is unset).
 Keep Sopro available as a future adapter. No owner recordings are authorized for upload.
 Use server-side credentials, in-memory turn processing and captions when speech fails.
 Verify Groq retention settings before public use. Free tier only.
+
+## D-23 — Journal authoring (requested 2026-12-13)
+
+Owner-authored Markdown files in content/journal/ with frontmatter
+(title/date/description/tags/draft); slug = filename. Published
+statically at /journal/<slug> (SSG); `_`-prefixed files, README.md, and
+`draft: true` entries never publish. Publishing after hosting = add
+file, commit, redeploy — no database or admin panel. Entries must be
+owner-supplied/approved and never invent facts. Journal is RAG
+category 5 but joins the avatar index only by deliberate reindex after
+publication. Zero new dependencies: subset renderer in src/lib/markdown.ts
+(HTML-escaped first; http/https/mailto/relative links only).
+
+## D-24 — Live project demonstrations discarded (owner, 2026-12-13)
+
+Owner instructed dropping the live-demo item from the remaining plan.
+No hosted project demos will be built unless the owner revives this.
+Phase 1 GitHub public integration and repository links on case
+studies are unaffected.

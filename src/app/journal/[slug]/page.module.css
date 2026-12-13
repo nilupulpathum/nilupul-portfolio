@@ -1,0 +1,126 @@
+/* Hallmark · page: journal entry · genre: atmospheric · theme: Terminal · v2.0.0 */
+.entry {
+  max-width: 62ch;
+  padding-bottom: 2.5rem;
+}
+
+.body {
+  color: var(--color-ink-2);
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+.body h2 {
+  margin: 2rem 0 0.75rem;
+  color: var(--color-ink);
+  font-size: var(--text-section);
+  text-wrap: balance;
+  font-stretch: var(--stretch-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  line-height: 1.25;
+}
+
+.body h3 {
+  margin: 1.5rem 0 0.625rem;
+  color: var(--color-ink);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.body p {
+  margin: 0 0 1rem;
+}
+
+.body ul,
+.body ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.body li {
+  margin-bottom: 0.375rem;
+}
+
+.body blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-rule-2);
+  color: var(--color-muted);
+}
+
+.body hr {
+  border: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  margin: 1.5rem 0;
+}
+
+.body pre {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+  font-size: var(--text-meta);
+  line-height: 1.6;
+}
+
+.body code {
+  font-family: inherit;
+}
+
+.body p code,
+.body li code {
+  padding: 0.125rem 0.375rem;
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+  font-size: 0.9em;
+}
+
+.body a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 3px;
+}
+
+.body a:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+.tags {
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+}
+
+.back {
+  margin: 0;
+  padding-top: 1.25rem;
+  font-size: var(--text-meta);
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+.link:active {
+  color: var(--color-accent);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}

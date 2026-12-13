@@ -1,4 +1,5 @@
 /* Hallmark · component: project index · posture: Index · genre: atmospheric · theme: Terminal · v2.0.0 */
+/* Hallmark · waive 49b · 320px rows leave ~200px for a 28-character mono label needing ~280px at body size, plus a 29-character email in a 7rem-label fact row · Wrapping a named link inside its own index row keeps the display voice at readable sizes; squeezing to one line would force sub-meta type or horizontal overflow */
 .rows {
   margin: 0;
   padding: 0;

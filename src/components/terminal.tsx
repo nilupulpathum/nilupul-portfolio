@@ -78,7 +78,7 @@ async function run(raw: string): Promise<Line[]> {
         { kind: "out", text: "github.com/nilupulpathum — live figures on /#github." },
       ];
     case "journal":
-      return [{ kind: "out", text: "No entries yet — see /journal." }];
+      return [{ kind: "out", text: "Engineering notes live at /journal." }];
     case "now":
       return [{ kind: "out", text: "See /now." }];
     case "contact":
