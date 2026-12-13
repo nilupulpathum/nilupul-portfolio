@@ -13,5 +13,19 @@
   "linkedin": "https://www.linkedin.com/in/nilupul-pathum/",
   "email": "n.pathumliyanarachchi@gmail.com",
   "cv": "/assets/cv/CV_PLACEHOLDER",
-  "avatar_name": "Nilupul"
+  "avatar_name": "Nilupul",
+  "technologies": [
+    {
+      "group": "Languages",
+      "items": ["Python", "TypeScript", "JavaScript", "PHP"]
+    },
+    {
+      "group": "Web frameworks",
+      "items": ["Next.js", "React", "FastAPI", "Bootstrap"]
+    },
+    {
+      "group": "ML & tools",
+      "items": ["TensorFlow / Keras", "PyTorch", "OpenCV", "ComfyUI", "SQLite", "Git"]
+    }
+  ]
 }

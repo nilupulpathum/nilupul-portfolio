@@ -84,6 +84,66 @@
   outline-offset: 4px;
 }
 
+.tech {
+  margin: 2rem 0 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.techGroup {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.75rem 1rem;
+  padding-block: 0.875rem;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  align-items: start;
+}
+
+.techLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: var(--text-meta);
+  padding-top: 0.3rem;
+}
+
+.techIcon {
+  display: inline-flex;
+  color: var(--color-muted);
+}
+
+.techGroup:hover .techIcon {
+  color: var(--color-accent);
+}
+
+.chips {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.3rem 0.625rem;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+
+.chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .techIcon {
+    transition: none;
+  }
+}
+
 @media (max-width: 60rem) {
   .grid {
     grid-template-columns: 1fr;
@@ -96,5 +156,14 @@
 
   .fact {
     grid-template-columns: 7rem 1fr;
+  }
+
+  .techGroup {
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+  }
+
+  .techLabel {
+    padding-top: 0;
   }
 }

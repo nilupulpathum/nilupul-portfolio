@@ -1,6 +1,12 @@
 import raw from "../../content/profile/site-profile.json";
 
+export type TechGroup = {
+  group: string;
+  items: string[];
+};
+
 export type Profile = {
+  technologies?: TechGroup[];
   name: string;
   headline: string;
   introduction: string;
