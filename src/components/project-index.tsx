@@ -8,7 +8,9 @@ export function ProjectIndex() {
       {projects.map((project, index) => (
         <li key={project.slug} id={project.slug} className={styles.row}>
           <span className={styles.num}>{String(index + 1).padStart(2, "0")}</span>
-          <span className={styles.name}>{project.name}</span>
+          <Link href={`/work/${project.slug}`} className={`${styles.name} ${styles.link}`}>
+            {project.name}
+          </Link>
         </li>
       ))}
     </ol>

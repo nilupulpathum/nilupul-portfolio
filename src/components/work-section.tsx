@@ -9,7 +9,7 @@ export function WorkSection() {
           <h2 id="work-title" className={styles.title}>
             Work
           </h2>
-          <p className={styles.note}>Case studies pending.</p>
+          <p className={styles.note}>Five case studies.</p>
         </div>
         <ProjectIndex />
       </div>

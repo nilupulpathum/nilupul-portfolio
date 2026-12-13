@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { profile, heroSentence } from "@/lib/profile";
 import { projects } from "@/lib/projects";
+import { caseStudyBySlug } from "@/lib/case-studies";
 import styles from "./terminal.module.css";
 
 const BACKEND_HTTP =
@@ -12,8 +13,8 @@ type Line = { kind: "in" | "out" | "err"; text: string };
 
 const HELP = [
   "about — who Nilupul is",
-  "work — the three projects",
-  "project <name> — one project (names only until verified)",
+  "work — the five projects",
+  "project <name> — one project, with its case study",
   "github — public GitHub presence",
   "journal — engineering notes",
   "now — what is being explored",
@@ -53,7 +54,7 @@ async function run(raw: string): Promise<Line[]> {
           kind: "out" as const,
           text: `0${i + 1}  ${p.name}`,
         })),
-        { kind: "out", text: "Case studies pending — type: project <name>" },
+        { kind: "out", text: "Type: project <name> — or open /work/<slug>." },
       ];
     case "project": {
       if (!arg) return [{ kind: "err", text: "usage: project <name>" }];
@@ -65,9 +66,11 @@ async function run(raw: string): Promise<Line[]> {
             text: `no project "${arg}" — type: work`,
           },
         ];
+      const study = caseStudyBySlug(found.slug);
       return [
         { kind: "out", text: found.name },
-        { kind: "out", text: "Details pending verification (D-15)." },
+        ...(study ? [{ kind: "out" as const, text: study.summary }] : []),
+        { kind: "out", text: `Case study: /work/${found.slug}` },
       ];
     }
     case "github":

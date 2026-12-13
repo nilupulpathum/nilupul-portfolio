@@ -6,6 +6,8 @@ Initial projects:
 - YouthNexus
 - Handwritten Digit Recognizer
 - ArchGuard
+- ComfyUI-DLSS5-Neural (added 2026-12-13)
+- This Portfolio (added 2026-12-13)
 
 Additional projects can be added later.
 
