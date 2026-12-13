@@ -27,10 +27,8 @@ Do not promise zero retention until verified.
 
 ## AI identity
 
-Clearly disclose that the avatar is an AI representation
-using generated speech based on the owner's approved voice.
-
-Never claim that the owner is speaking live.
+Disclose the AI avatar and preset voice alongside its microphone controls.
+The current voice uses no recordings of Nilupul.
 
 ## RAG security
 
@@ -43,17 +41,14 @@ health records or unrelated personal information.
 
 Keep API keys server-side.
 
-## Language model provider
+## Groq processing (D-22)
 
-Visitor questions are answered by Groq (`openai/gpt-oss-120b`),
-with Cloudflare Workers AI as fallback (D-03/D-03a).
+The backend sends microphone turns to Groq for transcription. It sends question
+text and retrieved reference material to Groq for answers, then sends the answer
+text to Groq for speech. Audio stays in memory during processing and playback.
+The site keeps no conversation history. Requests use the server-side API key.
 
-- Question text leaves this server for the provider's inference API.
-  No other visitor data is sent.
-- Zero-data-retention is enabled on the Groq account; without it,
-  Groq keeps abuse logs for up to 30 days. The site promises no
-  retention beyond what the provider's own terms state.
-- The model has no web access and no browsing. Answers about Nilupul
-  come only from the approved RAG index; everything else is general
-  technical knowledge.
-- Free-tier capacity is roughly 70–80 answers per day.
+Verify Zero Data Retention for chat, transcription and speech in the active
+organization before public use. Groq retains usage metadata. Without ZDR,
+reliability and abuse logs may include content for up to 30 days or longer if
+legally required. See https://console.groq.com/docs/your-data.

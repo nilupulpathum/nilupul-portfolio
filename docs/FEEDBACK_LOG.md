@@ -13,6 +13,7 @@
 | F-08 | 2026-12-06 | P2.2 — RAG index + retrieval | 18 chunks (profile 3, CV 2, GitHub 12, manifest 1); unverified projects, journal, FAQ skipped per D-18. Hybrid vec+FTS5 recall verified live. Live Groq test: study answer grounded; YouthNexus contribution explicitly declined as unverified. | ACCEPTED |
 | F-09 | 2026-12-06 | P2.3 — avatar panel, hero-integrated | Tap-to-toggle + VAD auto-end + text fallback + captions + stop + sources + disclosure. Owner field test: STT works, answers given. Voice output + pause/resume wait on owner samples. | ACCEPTED |
 | F-10 | 2026-12-06 | P3 — terminal + Now draft | Full command set on /terminal (real site data, never a shell, no fake chrome); /now drafted strictly from evidence for line-by-line correction. Input contrast/height gates fixed. D-21 (gate scope) OPEN for veto. | AWAITING REVIEW |
+| F-11 | 2026-12-13 | Groq speech (D-22) | Whisper input and Orpheus output, preset Troy for review. Production build and simulated browser tests passed including playback, quota fallback, mic denial and continuous timeout. Live-verified 2026-12-13: owner accepted the Orpheus model terms, then chose `austin` after hearing all six English voices; smoke (LLM + TTS + Whisper) and a browser speaking turn pass with the new voice. Owner microphone field test passed 2026-12-13 (Tap to talk: live speech in, spoken reply out, mouth buzz while speaking). | ACCEPTED |
 
 ## F-01 consequences
 

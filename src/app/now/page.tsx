@@ -13,8 +13,8 @@ const entries = [
     why: "Terminal aesthetic, a glyph portrait printed from a photograph, and a talking avatar wired to a local RAG loop — all on nilupulpathum.dev.",
   },
   {
-    what: "Local-first AI loops",
-    why: "Speech-to-text, retrieval and answers running on my own machine, verified end to end, before anything is hosted.",
+    what: "Voice and retrieval",
+    why: "Testing a portfolio avatar that combines local retrieval with Groq for transcription, answers and speech.",
   },
   {
     what: "Second-year computer science",

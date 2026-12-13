@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./glyph-portrait.module.css";
 
 type Props = {
+  speech: AnalyserNode | null;
   levels: readonly string[];
   cols: number;
   rows: number;
@@ -44,6 +45,11 @@ const HEAT_RX = 7;
 const HEAT_RY = 3.5;
 const HEAT_DECAY = 0.9;
 const HEAT_FLOOR = 0.04;
+/** While speaking, the mouth area carries the same heat buzz as a hover (130 × 82 crop). */
+const MOUTH_X = 65;
+const MOUTH_Y = 40;
+const MOUTH_RX = 10;
+const MOUTH_RY = 3.5;
 
 function charsetOf(text: string) {
   const chars = Array.from(text.replace(/\s+/g, ""));
@@ -60,9 +66,33 @@ function stillOf(levels: readonly string[], charset: readonly string[]) {
     .join("\n");
 }
 
-export function GlyphPortrait({ levels, cols, rows, ratio, text, caption, className }: Props) {
+export function GlyphPortrait({ speech, levels, cols, rows, ratio, text, caption, className }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  /** Speech energy 0..1 while the avatar talks; 0 when silent or idle. */
+  const speechLevel = useRef(0);
+  const redraw = useRef<() => void>(() => {});
   const [drawn, setDrawn] = useState(false);
+
+  useEffect(() => {
+    if (!speech || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const samples = new Float32Array(speech.fftSize);
+    let active = false;
+    const timer = window.setInterval(() => {
+      speech.getFloatTimeDomainData(samples);
+      let energy = 0;
+      for (const sample of samples) energy += sample * sample;
+      const rms = Math.sqrt(energy / samples.length);
+      speechLevel.current = speech.context.state === "running" ? Math.min(1, rms * 8) : 0;
+      const nowActive = speechLevel.current > 0.02;
+      if (nowActive || active) redraw.current();
+      active = nowActive;
+    }, 80);
+    return () => {
+      clearInterval(timer);
+      speechLevel.current = 0;
+      redraw.current();
+    };
+  }, [speech]);
 
   useEffect(() => {
     const element = canvasRef.current;
@@ -165,12 +195,36 @@ export function GlyphPortrait({ levels, cols, rows, ratio, text, caption, classN
       raf = 0;
       const t = now - started;
 
-      // Anything still arriving, sparking, or carrying heat needs another frame.
-      let busy = false;
-      for (const cell of cells) {
-        if (t < cell.at + SPARK_MS || cell.heat > 0) {
-          busy = true;
-          break;
+      // Speaking re-heats the mouth ellipse every frame, the same buzz a hover
+      // leaves behind; it decays on its own once the voice stops.
+      const level = speechLevel.current;
+      if (level > 0.02) {
+        const gain = 0.3 + 0.7 * level;
+        const fy0 = Math.max(0, Math.floor(MOUTH_Y - MOUTH_RY));
+        const fy1 = Math.min(rows - 1, Math.ceil(MOUTH_Y + MOUTH_RY));
+        const fx0 = Math.max(0, Math.floor(MOUTH_X - MOUTH_RX));
+        const fx1 = Math.min(cols - 1, Math.ceil(MOUTH_X + MOUTH_RX));
+        for (let y = fy0; y <= fy1; y++) {
+          for (let x = fx0; x <= fx1; x++) {
+            const cell = byCell.get(y * cols + x);
+            if (!cell) continue;
+            const d = Math.hypot((x - MOUTH_X) / MOUTH_RX, (y - MOUTH_Y) / MOUTH_RY);
+            if (d < 1) {
+              const heat = (1 - d) * gain;
+              if (heat > cell.heat) cell.heat = heat;
+            }
+          }
+        }
+      }
+
+      // Anything still arriving, sparking, carrying heat, or speaking needs another frame.
+      let busy = level > 0.02;
+      if (!busy) {
+        for (const cell of cells) {
+          if (t < cell.at + SPARK_MS || cell.heat > 0) {
+            busy = true;
+            break;
+          }
         }
       }
 
@@ -189,6 +243,7 @@ export function GlyphPortrait({ levels, cols, rows, ratio, text, caption, classN
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(draw);
     };
+    redraw.current = kick;
 
     const onPointerMove = (event: PointerEvent) => {
       if (reduce || !cellW) return;
@@ -253,6 +308,7 @@ export function GlyphPortrait({ levels, cols, rows, ratio, text, caption, classN
 
     return () => {
       cancelled = true;
+      redraw.current = () => {};
       cancelAnimationFrame(raf);
       cancelAnimationFrame(resizeRaf);
       observer.disconnect();

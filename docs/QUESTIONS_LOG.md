@@ -9,6 +9,7 @@ ANSWERED does not mean APPROVED.
 | Q-02 | Start M1 scaffold and hero? | ANSWERED | Yes — M1.1, M1.2, M1.3 delivered | 2026-12-06 |
 | Q-03 | Case-study content verification | DEFERRED | Later iteration (D-15) | 2026-12-06 |
 | Q-04 | How should the CV be surfaced? | ANSWERED | Option B selected 2026-12-06: host `public/cv/nilupul-pathum.pdf`, linked from About only when the file exists (`src/lib/cv.ts`); nothing published until the owner supplies the PDF | 2026-12-06 |
+| Q-05 | Speech provider for this iteration | APPROVED | Option A, Groq STT and TTS with a future Sopro option (D-22) | 2026-12-13 |
 
 ## Q-01 options
 

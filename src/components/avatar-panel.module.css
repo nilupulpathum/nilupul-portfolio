@@ -24,7 +24,13 @@
   min-height: 48px;
 }
 
+.talk {
+  touch-action: manipulation;
+  user-select: none;
+}
+
 .captions {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -106,7 +112,6 @@
   opacity: 1;
 }
 
-.voice,
 .disclosure {
   margin: 0;
   color: var(--color-muted);

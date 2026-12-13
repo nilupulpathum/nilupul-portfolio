@@ -1,23 +1,32 @@
-# Avatar backend (Phase 2, local-first)
+# Avatar backend
 
-Python 3.12 venv managed by uv. The system Python (3.14) is a wheel
-risk for torch/CTranslate2 — never use it here.
+Use Python 3.12 with uv. Set GROQ_API_KEY in the backend process environment.
+Use the Groq free plan and verify Zero Data Retention covers chat, transcriptions
+and speech before processing visitor audio. Keep the key out of browser variables.
+GROQ_TTS_VOICE optionally overrides the English preset (code default troy; this deployment sets austin in .env.local, owner-selected 2026-12-13).
 
 ```powershell
-uv sync --project backend        # creates backend/.venv, installs deps
-backend/.venv/Scripts/python backend/server.py   # runs the loop
+uv sync --project backend
+backend/.venv/Scripts/python backend/server.py
 ```
 
-Pipelines (all decided, D-03a/D-04/D-05/D-06/D-07/D-08):
+The frontend uses http://127.0.0.1:8100 by default. GET /healthz reports model
+IDs, key presence and local index availability. It makes no inference requests.
+Running backend/smoke.py against a live server uses Groq quota.
 
-- WebSocket `/talk` — text frames in, text + audio frames out.
-- STT: faster-whisper `distil-small.en`, int8. Model downloads on first
-  run to the Hugging Face cache (outside this repo).
-- LLM: Groq `openai/gpt-oss-120b` via server-side proxy. Needs
-  `GROQ_API_KEY` in the environment — never committed.
-- Embeddings: bge-small-en-v1.5 (384-dim) via fastembed/ONNX.
-- RAG store: sqlite-vec + SQLite FTS5 hybrid (wired in P2.2).
-- TTS: Sopro v2-turbo interface stubbed until owner voice samples land.
+## Turn protocol
 
-Nothing here leaves the machine: no visitor audio, transcripts or
-history are persisted (AGENTS.md §8).
+- WebSocket /talk accepts mono 16 kHz PCM16 in memory (up to 60 seconds).
+  Groq whisper-large-v3-turbo returns a transcript. The browser submits a
+  text frame with speak enabled for automatic playback.
+- Local bge-small-en-v1.5 and SQLite vector + FTS5 retrieval provide approved
+  context to Groq openai/gpt-oss-120b. The answer frame includes captions and sources.
+- Groq canopylabs/orpheus-v1-english returns WAV clips for up to 200 characters
+  each. The browser acknowledges each decoded clip with {"type":"next"}.
+  A done frame ends delivery. Playback finishes when the last scheduled clip ends.
+  Speech failure preserves captions. Closing the connection stops further requests.
+- POST /api/answer and WebSocket text requests without speak remain text-only.
+
+A future approved Sopro implementation can replace speech.synthesize with an
+async iterator yielding complete WAV clips. Chunk sizing belongs to the adapter.
+No owner recordings are needed or sent for the current preset.

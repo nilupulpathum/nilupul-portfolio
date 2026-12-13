@@ -23,8 +23,8 @@
 | Concurrency | 1–5 users | APPROVED |
 | Availability | Mostly available | APPROVED |
 | Hosting | Undecided | OPEN |
-| TTS | Sopro | APPROVED |
-| STT | To be proposed | OPEN |
+| TTS | Groq Orpheus for now, Sopro deferred (D-22) | APPROVED |
+| STT | Groq Whisper (D-22) | APPROVED |
 | LLM | To be proposed | OPEN |
 | Push-to-talk mechanics | To be shown in proposal | OPEN |
 | Project list | 3 initial projects | CONFIRMED |
@@ -39,7 +39,7 @@
 | D-02 | Hosting | Cloudflare Pages + Oracle Always Free A1 (2 OCPU/12 GB per late-2026 limits), Modal burst | APPROVED |
 | D-03 | LLM runtime | Hosted free API endpoint | APPROVED |
 | D-03a | LLM provider | Groq `openai/gpt-oss-120b`, ZDR on; Cloudflare Workers AI fallback | APPROVED |
-| D-04 | STT | faster-whisper distil-small.en int8, benchmarked against large-v3-turbo | APPROVED |
+| D-04 | STT | Local faster-whisper | SUPERSEDED BY D-22 |
 | D-05 | Embeddings | bge-small-en-v1.5, 384-dim | APPROVED |
 | D-06 | Vector store | sqlite-vec + SQLite FTS5 hybrid retrieval | APPROVED |
 | D-07 | Transport | WebSocket, HTTP fallback | APPROVED |
@@ -61,3 +61,14 @@
 D-03 supersedes AGENTS.md §6 "Internet access: not allowed" only for the LLM call itself;
 all other constraints (no web search, no browsing, no retrieval from the internet) still hold.
 D-03 also amends the privacy statement: visitor question text leaves the server to the provider.
+
+## D-22 — Groq speech (approved 2026-12-13)
+
+Option A replaces D-04 and the initial Sopro requirement for this iteration.
+Groq whisper-large-v3-turbo transcribes visitor audio. Groq
+canopylabs/orpheus-v1-english voices replies with the `austin` preset voice
+(owner-selected 2026-12-13 after listening to all six English voices; the code
+default remains `troy` when `GROQ_TTS_VOICE` is unset).
+Keep Sopro available as a future adapter. No owner recordings are authorized for upload.
+Use server-side credentials, in-memory turn processing and captions when speech fails.
+Verify Groq retention settings before public use. Free tier only.

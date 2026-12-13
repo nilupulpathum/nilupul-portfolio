@@ -18,10 +18,10 @@ Conversation:
 Push-to-talk and continuous modes.
 
 Voice:
-English, natural Sri Lankan English accent preferred.
+English preset for now. Accent matching belongs to future Sopro evaluation.
 
 Voice generation:
-Sopro TTS.
+Groq Orpheus English preset (D-22). Sopro is deferred.
 
 Response:
 Automatic spoken output + visible captions.
@@ -50,23 +50,23 @@ Visible AI disclosure required.
 
 Visitor microphone
     ↓
-Speech-to-text
+Groq Whisper Large V3 Turbo
     ↓
 Conversation orchestration
     ↓
-Offline LLM
+Groq GPT-OSS 120B
     ↔
 RAG retrieval
     ↓
 Response text
     ↓
-Sopro TTS
+Groq Orpheus English
     ↓
 Audio stream + captions
     ↓
 Animated glyph portrait
 
-STT, LLM and RAG implementation choices remain open.
+Local retrieval supplies approved excerpts. See D-18 and D-22.
 
 ## Personal knowledge
 
@@ -87,15 +87,9 @@ using its available pretrained knowledge.
 
 No internet search is permitted.
 
-## Technical decisions awaiting proposal/approval
+## Playback
 
-- STT model.
-- LLM model.
-- RAG embedding model.
-- Vector database/storage.
-- Streaming protocol.
-- Avatar facial animation technique.
-- Production hosting.
-- Error and fallback behaviour.
-
-Do not select these silently.
+Send captions before WAV clips. The browser schedules decoded clips in order,
+drives the portrait mouth from audio levels and respects reduced motion.
+Pause suspends playback. Stop cancels the turn. Continuous listening resumes
+after the last clip ends. Speech failures leave the reply readable.

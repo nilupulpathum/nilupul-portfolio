@@ -79,12 +79,11 @@ Change it on purpose; the file is the rule.
 - Controls dock under the hero portrait: tap-to-toggle talk (D-08), continuous toggle, text fallback, captions, stop, "View sources", disclosure. No second portrait anywhere.
 - Push-to-talk: tap toggles, trailing quiet (1.2s energy VAD, interim until Silero evaluation) ends the turn, press-and-hold is secondary, Escape stops. Mic permission follows the tap; audio lives in memory, is sent once, never stored.
 - Continuous: 30s window starts after each answer, any turn resets it, expiry ends silently. Mic locks while Nilupul speaks.
-- Speech output arrives with the owner's samples; until then captions carry every reply and the panel says so. Pause/resume belong to playback and land with TTS.
+- Groq preset speech plays alongside captions. Pause, resume and stop control playback. Captions remain available on speech failure.
 - State changes swap instantly — no fades, per Motion.
 
 ## Copy
-- Disclosure: "Nilupul is an AI representation. Voice generated from his own
-  recordings; answers about him limited to published material."
+- Disclosure names the AI avatar, Groq preset voice, visitor audio and text processing, and continuous listening behaviour (D-22).
 
 ## Exports
 - Tokens live in `src/app/globals.css` (`:root`), named by role, loaded once by `src/app/layout.tsx`.

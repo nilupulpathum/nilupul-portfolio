@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { AvatarPanel } from "@/components/avatar-panel";
 import { GlyphPortrait } from "@/components/glyph-portrait";
@@ -6,6 +9,7 @@ import { heroSentence, profile } from "@/lib/profile";
 import styles from "./hero.module.css";
 
 export function Hero() {
+  const [speech, setSpeech] = useState<AnalyserNode | null>(null);
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={`shell ${styles.grid}`}>
@@ -41,6 +45,7 @@ export function Hero() {
 
         <div className={styles.visual}>
           <GlyphPortrait
+            speech={speech}
             className={styles.portrait}
             levels={glyphLevels}
             cols={glyphCols}
@@ -49,7 +54,7 @@ export function Hero() {
             text={profile.introduction}
             caption="Glyph portrait of Nilupul, printed from his own photograph."
           />
-          <AvatarPanel />
+          <AvatarPanel onPlayback={setSpeech} />
         </div>
       </div>
     </section>

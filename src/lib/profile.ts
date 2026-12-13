@@ -22,4 +22,4 @@ export const heroSentence =
 
 /** AI disclosure. Approved as D-11. */
 export const disclosure =
-  "Nilupul is an AI representation. Voice generated from his own recordings; answers about him limited to published material.";
+  "Nilupul is an AI avatar with a preset voice. Groq processes your microphone audio, questions, relevant profile material and spoken replies. Continuous mode listens again after each reply.";
