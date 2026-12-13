@@ -22,7 +22,7 @@
 | Monthly budget | LKR 1,000 maximum | APPROVED |
 | Concurrency | 1–5 users | APPROVED |
 | Availability | Mostly available | APPROVED |
-| Hosting | Undecided | OPEN |
+| Hosting | Frontend LIVE on Cloudflare Workers at nilupulpathum.me (F-16); avatar backend pending Oracle A1 + Tunnel (D-17/D-02) | OPEN |
 | TTS | Groq Orpheus for now, Sopro deferred (D-22) | APPROVED |
 | STT | Groq Whisper (D-22) | APPROVED |
 | LLM | To be proposed | OPEN |

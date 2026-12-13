@@ -11,20 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function JournalPage() {
-  let entries;
-  try {
-    entries = getJournalEntries();
-  } catch (error) {
-    console.error("DIAG journal index failed", error);
-    return (
-      <>
-        <PageHead title="Journal" note="Notes on what I build and what I learn." />
-        <div className="shell">
-          <pre>{`DIAG: ${error instanceof Error ? `${error.message}\n${error.stack}` : String(error)}`}</pre>
-        </div>
-      </>
-    );
-  }
+  const entries = getJournalEntries();
 
   return (
     <>
