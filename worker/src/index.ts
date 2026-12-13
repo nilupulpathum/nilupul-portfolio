@@ -380,9 +380,22 @@ function handleTalk(env: Env, request: Request): Response {
   };
 
   server.addEventListener("message", (event) => {
-    const data = event.data;
-    if (data instanceof ArrayBuffer) {
-      enqueue(() => handleAudioFrame(data));
+    const data = event.data as unknown;
+    if (typeof data !== "string") {
+      // Binary frames may arrive as ArrayBuffer, Blob, or a typed-array view
+      // depending on runtime; normalise all of them.
+      const bufferPromise: Promise<ArrayBuffer | null> =
+        data instanceof ArrayBuffer
+          ? Promise.resolve(data)
+          : data instanceof Blob
+            ? data.arrayBuffer()
+            : ArrayBuffer.isView(data)
+              ? Promise.resolve(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) as ArrayBuffer)
+              : Promise.resolve(null);
+      void bufferPromise.then((buffer) => {
+        if (buffer) enqueue(() => handleAudioFrame(buffer));
+        else console.error("unrecognised binary frame", Object.prototype.toString.call(data));
+      });
       return;
     }
     if (typeof data === "string") {
