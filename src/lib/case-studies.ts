@@ -145,7 +145,7 @@ export const caseStudies: readonly CaseStudy[] = [
     name: "This Portfolio",
     summary:
       "This site — a Hallmark Terminal-inspired personal portfolio with a glyph-rendered portrait, a talking avatar grounded in approved sources, live GitHub figures, and a safe-command terminal.",
-    status: "Built locally and owner-accepted · Deployment pending (domain owned)",
+    status: "Frontend live at nilupulpathum.me · Avatar backend hosting pending",
     sections: [
       {
         heading: "How it was built",
@@ -164,7 +164,7 @@ export const caseStudies: readonly CaseStudy[] = [
       {
         heading: "Status",
         paragraphs: [
-          "Phases 1–3 are complete locally and owner-accepted. Hosting prep exists (OpenNext to Cloudflare Workers; Oracle baseline runbooks in infra/), with deployment deliberately deferred until the local build was finished. This repository currently has no public remote.",
+          "Phases 1–3 are complete and owner-accepted. The frontend is deployed on Cloudflare Workers (OpenNext, Git-connected builds) at nilupulpathum.me, with the source public at github.com/nilupulpathum/nilupul-portfolio. The avatar backend's production hosting (Oracle Always Free VM behind a Cloudflare Tunnel) is the remaining deployment step.",
         ],
       },
     ],

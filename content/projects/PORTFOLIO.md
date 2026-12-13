@@ -1,8 +1,8 @@
 # This Portfolio (nilupulpathum.me)
 
-Repository: local workspace only — no public remote configured
-yet (as of 2026-12-13). Domain: nilupulpathum.me (owned;
-deployment pending, see Status).
+Repository: https://github.com/nilupulpathum/nilupul-portfolio
+(public, connected to Cloudflare Workers builds).
+Domain: nilupulpathum.me (owned; frontend live, see Status).
 
 Status: Draft — facts from the workspace itself, verified
 during the build (2026-12-13).
@@ -68,10 +68,11 @@ under that direction.
   avatar/RAG loop, terminal + Now page).
 - Project case-study pages being added from owner-verified
   drafts (this entry included).
-- Not yet deployed: hosting prep exists (OpenNext →
-  Cloudflare Workers config, Oracle baseline runbooks in
-  `infra/`), execution deliberately deferred until the local
-  build was complete. Recurring-cost ceiling: LKR 1,000/month.
+- Frontend deployed on Cloudflare Workers (OpenNext,
+  Git-connected) at nilupulpathum.me. Avatar backend
+  production hosting (Oracle Always Free VM behind a
+  Cloudflare Tunnel, runbooks in `infra/`) is the remaining
+  deployment step. Recurring cost so far: LKR 0.
 
 ## Evidence
 

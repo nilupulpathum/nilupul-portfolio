@@ -101,8 +101,10 @@ See content/projects/COMFYUI_DLSS5_NEURAL.md.
 
 ## 5. This Portfolio (nilupulpathum.me)
 
-Local workspace repo (no public remote configured yet);
-domain owned, deployment pending. Hallmark Terminal-inspired
+Public repo github.com/nilupulpathum/nilupul-portfolio;
+frontend live at nilupulpathum.me (Cloudflare Workers),
+avatar backend hosting pending (Oracle A1 + Tunnel).
+Hallmark Terminal-inspired
 Next.js + TypeScript site with canvas glyph portrait,
 talking avatar (Python/FastAPI backend, local RAG over
 approved sources, Groq Whisper/LLM/Orpheus-austin speech),
