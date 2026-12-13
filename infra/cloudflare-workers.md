@@ -1,6 +1,6 @@
 # Cloudflare Workers runbook (frontend)
 
-Adapter: `@opennextjs/cloudflare` 1.20.20 (pinned in devDependencies).
+Adapter: `@opennextjs/cloudflare` ^1.21.0 (set by `opennextjs-cloudflare migrate`, 2026-12-13; config in `open-next.config.ts`, generated `wrangler.jsonc` with ASSETS + self-reference bindings, no images binding — the site uses no `next/image`).
 `@cloudflare/next-on-pages` is deprecated and archived — do not use it.
 It also caps Next at <=15.5.2; this repo runs 15.5.29.
 
