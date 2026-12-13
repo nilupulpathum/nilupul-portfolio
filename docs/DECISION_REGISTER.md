@@ -56,7 +56,7 @@
 | D-18 | RAG manifest (P2.2) | Index site-profile.json, public CV, GitHub public info. Project docs excluded until owner verifies each claim; avatar says so when asked | APPROVED |
 | D-19 | Avatar panel placement | Hero-integrated: controls + captions dock under the existing hero portrait; one face, no duplicate section | APPROVED |
 | D-20 | Interactive terminal | Full set (help/about/work/project/github/journal/now/contact/cv/ask/clear) on own /terminal route; real commands on site data, never a shell, not a fake window | APPROVED |
-| D-21 | Render-gate scope | Strict render gates on `/` only; routes verified by status + overflow + screenshot (documented in TEST_ACCEPTANCE.md). Applied in practice; owner veto welcome | OPEN |
+| D-21 | Render-gate scope | Strict render gates on `/` only; routes verified by status + overflow + screenshot (documented in TEST_ACCEPTANCE.md). Owner approved 2026-12-13 (no veto) | APPROVED |
 
 D-03 supersedes AGENTS.md §6 "Internet access: not allowed" only for the LLM call itself;
 all other constraints (no web search, no browsing, no retrieval from the internet) still hold.

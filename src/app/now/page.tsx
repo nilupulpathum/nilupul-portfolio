@@ -2,11 +2,6 @@ import type { Metadata } from "next";
 import { PageHead } from "@/components/page-head";
 import styles from "./page.module.css";
 
-/**
- * DRAFT for owner correction (F-10): every line below is drawn from
- * visible evidence only — profile, this build, public GitHub. Correct
- * or cut before treating it as final.
- */
 const entries = [
   {
     what: "Shipping this portfolio",
