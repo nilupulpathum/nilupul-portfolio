@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { capture, converse, pcm16 } from "@/lib/avatar-audio";
+import { caseStudyBySlug } from "@/lib/case-studies";
 import { disclosure } from "@/lib/profile";
 import styles from "./avatar-panel.module.css";
 
@@ -14,6 +15,34 @@ const statuses = {
   speaking: "Speaking…",
   paused: "Speech paused.",
 };
+
+/**
+ * Visitor-facing source labels. Backend chunk IDs (file names) are
+ * internal identifiers and never shown; the manifest row is hidden.
+ */
+function sourceLabels(sources: string[]): string[] {
+  const labels: string[] = [];
+  for (const source of sources) {
+    let label: string | null = null;
+    if (source.startsWith("case-studies.ts:")) {
+      const study = caseStudyBySlug(source.slice("case-studies.ts:".length));
+      label = study ? `${study.name} case study` : "Case study";
+    } else if (source === "site-profile.json") {
+      label = "Site profile";
+    } else if (source === "nilupul-pathum.pdf") {
+      label = "CV (PDF)";
+    } else if (source.startsWith("github.com/")) {
+      label = `GitHub — ${source.split("/").pop()} repository`;
+    } else if (source.startsWith("journal/")) {
+      const slug = source.slice("journal/".length).replace(/\.md$/, "").replace(/-/g, " ");
+      label = slug ? `Journal — ${slug.charAt(0).toUpperCase()}${slug.slice(1)}` : "Journal entry";
+    } else if (source === "manifest") {
+      label = null;
+    }
+    if (label && !labels.includes(label)) labels.push(label);
+  }
+  return labels;
+}
 
 type Session = {
   controller: AbortController;
@@ -254,12 +283,12 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
               <span className={styles.who}>Nilupul</span> {answer}
             </p>
           ) : null}
-          {sources.length > 0 && (
+          {sourceLabels(sources).length > 0 && (
             <details className={styles.sources}>
               <summary>View sources</summary>
               <ul>
-                {sources.map((source) => (
-                  <li key={source}>{source}</li>
+                {sourceLabels(sources).map((label) => (
+                  <li key={label}>{label}</li>
                 ))}
               </ul>
             </details>
