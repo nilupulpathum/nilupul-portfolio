@@ -43,13 +43,16 @@ under that direction.
   hover, stepped characters from the site's own text, and a
   mouth-region heat buzz driven by live speech energy while
   the avatar talks.
-- Avatar backend: Python/FastAPI on :8100 — WebSocket `/talk`
-  and HTTP `/api/answer`; keys stay server-side.
-- RAG: local bge-small-en-v1.5 embeddings with sqlite-vec +
-  FTS5 hybrid retrieval over owner-approved sources only
-  (site profile, CV, public GitHub info), strict personal
-  grounding, optional "View sources"; semi-automatic updates
-  with owner approval.
+- Avatar backend: TypeScript Cloudflare Worker in production
+  (same WebSocket `/talk` + HTTP `/api/answer` protocol);
+  the original Python/FastAPI service remains for local
+  development. Keys stay server-side.
+- RAG: bge-small-en-v1.5 embeddings with hybrid vector +
+  keyword retrieval over owner-approved sources only (site
+  profile, CV, public GitHub info, published case studies),
+  strict personal grounding, optional "View sources";
+  semi-automatic updates with owner approval (`--check` diff
+  report first).
 - Speech: Groq Whisper (STT), Groq `gpt-oss-120b` (answers),
   Groq Orpheus English preset `austin` (TTS); captions always
   shown, pause/resume/stop, push-to-talk and continuous modes
@@ -69,10 +72,10 @@ under that direction.
 - Project case-study pages being added from owner-verified
   drafts (this entry included).
 - Frontend deployed on Cloudflare Workers (OpenNext,
-  Git-connected) at nilupulpathum.me. Avatar backend
-  production hosting (Oracle Always Free VM behind a
-  Cloudflare Tunnel, runbooks in `infra/`) is the remaining
-  deployment step. Recurring cost so far: LKR 0.
+  Git-connected) at nilupulpathum.me. The avatar backend was
+  rebuilt as a Cloudflare Worker after Oracle free-tier
+  capacity proved unavailable (D-26); it serves
+  api.nilupulpathum.me once deployed. Recurring cost: LKR 0.
 
 ## Evidence
 
@@ -83,6 +86,7 @@ under that direction.
 
 ## Stack
 
-Next.js · TypeScript · Python · FastAPI · SQLite (sqlite-vec
-+ FTS5) · Groq APIs · GitHub API · Hallmark Terminal design
-system
+Next.js · TypeScript · Cloudflare Workers (OpenNext +
+avatar Worker) · Python/FastAPI (local dev backend) · SQLite
+(sqlite-vec + FTS5 local index) · Groq APIs · GitHub API ·
+Hallmark Terminal design system

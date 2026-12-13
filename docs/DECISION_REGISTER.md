@@ -22,7 +22,7 @@
 | Monthly budget | LKR 1,000 maximum | APPROVED |
 | Concurrency | 1–5 users | APPROVED |
 | Availability | Mostly available | APPROVED |
-| Hosting | Frontend LIVE on Cloudflare Workers at nilupulpathum.me (F-16); avatar backend pending Oracle A1 + Tunnel (D-17/D-02) | OPEN |
+| Hosting | Frontend LIVE on Cloudflare Workers at nilupulpathum.me (F-16); avatar backend as Cloudflare Worker (D-26) | OPEN |
 | TTS | Groq Orpheus for now, Sopro deferred (D-22) | APPROVED |
 | STT | Groq Whisper (D-22) | APPROVED |
 | LLM | To be proposed | OPEN |
@@ -108,3 +108,18 @@ Update workflow: `rag_index.py --check` diff report → owner approval
 → rebuild. Verified: 46 chunks; retrieval + live-answer tests pass,
 including decline probes (no digit-recognizer metrics, no invented
 awards/employment) and ArchGuard precision (231 passed, 4 skipped).
+
+## D-26 — Avatar backend as Cloudflare Worker (owner-selected 2026-12-13, Option 3)
+
+Oracle Always Free A1 capacity unavailable in ap-singapore-1 despite
+AD/shape retries. Production avatar backend is instead a TypeScript
+Worker (`worker/`, name nilupul-avatar) implementing the identical
+/talk + /api/answer protocol: Workers AI bge-small-en-v1.5 (same model,
+384-dim) + bundled chunks (exported from the Python index) with cosine +
+BM25 keyword fusion; Groq chat/STT/TTS unchanged (key as Worker secret,
+voice var austin). Served at api.nilupulpathum.me. Python backend remains
+for local development and index building. This supersedes the backend
+half of D-02/D-17 (Oracle VM + Tunnel); frontend half unchanged.
+Verified pre-deploy: wrangler dry-run bundle OK; retrieval parity vs
+Python index on 6 questions (top source agrees 6/6). Owner deployment
+steps in worker/README.md; prod verification after deploy.

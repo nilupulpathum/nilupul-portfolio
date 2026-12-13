@@ -43,7 +43,7 @@ MANIFEST_VERSION = "v2 (D-18 expansion, owner-approved 2026-12-13)"
 def profile_chunks() -> list[tuple[str, str, str]]:
     raw = json.loads(PROFILE.read_text(encoding="utf-8"))
     edu = raw.get("education", {})
-    return [
+    chunks = [
         ("site-profile.json", "profile",
          f"{raw['name']} — {raw['headline']} {raw.get('introduction', '')}"),
         ("site-profile.json", "profile",
@@ -53,6 +53,16 @@ def profile_chunks() -> list[tuple[str, str, str]]:
          f"Links: GitHub {raw.get('github', '')}, LinkedIn "
          f"{raw.get('linkedin', '')}, email {raw.get('email', '')}."),
     ]
+    techs = raw.get("technologies") or []
+    if techs:
+        rendered = "; ".join(
+            f"{group.get('group', '')}: {', '.join(group.get('items', []))}" for group in techs
+        )
+        chunks.append((
+            "site-profile.json", "profile",
+            f"Technologies Nilupul is familiar with — {rendered}.",
+        ))
+    return chunks
 
 
 def cv_chunks() -> list[tuple[str, str, str]]:

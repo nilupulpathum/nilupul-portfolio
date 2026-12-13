@@ -130,7 +130,7 @@
       "slug": "this-portfolio",
       "name": "This Portfolio",
       "summary": "This site — a Hallmark Terminal-inspired personal portfolio with a glyph-rendered portrait, a talking avatar grounded in approved sources, live GitHub figures, and a safe-command terminal.",
-      "status": "Frontend live at nilupulpathum.me · Avatar backend hosting pending",
+      "status": "Frontend live at nilupulpathum.me · Avatar backend on Cloudflare Workers",
       "sections": [
         {
           "heading": "How it was built",
@@ -142,18 +142,18 @@
           "heading": "Highlights",
           "paragraphs": [
             "The hero portrait is a generated tone grid rendered on canvas from the owner's own photograph: an arrival spark animation, a cursor-heat buzz on hover, glyphs stepping through the site's own text, and a mouth-region buzz driven by live speech energy while the avatar talks.",
-            "The avatar answers from a local RAG index (bge embeddings, sqlite-vec + FTS5 hybrid retrieval) over approved sources only — site profile, CV, public GitHub info — with strict grounding and an optional View sources control. Speech runs Groq Whisper for listening, a Groq LLM for answers, and an Orpheus preset voice (owner-selected) for replies, with captions, pause/resume/stop, and push-to-talk plus continuous modes.",
+            "The avatar answers from a RAG index over approved sources only — site profile, CV, public GitHub info, and the published case studies — with strict grounding and an optional View sources control. In production the index (bge embeddings over the same chunks) is served by a Cloudflare Worker with hybrid vector + keyword retrieval; locally the Python/FastAPI service this replaced still runs for development. Speech runs Groq Whisper for listening, a Groq LLM for answers, and an Orpheus preset voice (owner-selected) for replies, with captions, pause/resume/stop, and push-to-talk plus continuous modes.",
             "GitHub figures come from the public API with a stale-cache fallback, and the terminal at /terminal answers from real site data through a safe command set — never an operating-system shell. Visitor audio and transcripts are never persistently stored."
           ]
         },
         {
           "heading": "Status",
           "paragraphs": [
-            "Phases 1–3 are complete and owner-accepted. The frontend is deployed on Cloudflare Workers (OpenNext, Git-connected builds) at nilupulpathum.me, with the source public at github.com/nilupulpathum/nilupul-portfolio. The avatar backend's production hosting (Oracle Always Free VM behind a Cloudflare Tunnel) is the remaining deployment step."
+            "Phases 1–3 are complete and owner-accepted. The frontend is deployed on Cloudflare Workers (OpenNext, Git-connected builds) at nilupulpathum.me, with the source public at github.com/nilupulpathum/nilupul-portfolio. The avatar backend was rebuilt as a TypeScript Cloudflare Worker (same protocol, models and grounding rules as the Python service) after Oracle free-tier capacity proved unavailable; it serves api.nilupulpathum.me once deployed."
           ]
         }
       ],
-      "stack": "Next.js · TypeScript · Python / FastAPI · SQLite (sqlite-vec + FTS5) · Groq APIs · GitHub API"
+      "stack": "Next.js · TypeScript · Cloudflare Workers · SQLite (sqlite-vec + FTS5, local index) · Groq APIs · GitHub API"
     }
   ]
 }
