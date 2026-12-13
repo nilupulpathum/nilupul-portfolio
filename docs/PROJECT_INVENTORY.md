@@ -99,7 +99,7 @@ not independently re-run. Proprietary runtime binaries are
 user-supplied and never redistributed; upstream core MIT.
 See content/projects/COMFYUI_DLSS5_NEURAL.md.
 
-## 5. This Portfolio (nilupulpathum.dev)
+## 5. This Portfolio (nilupulpathum.me)
 
 Local workspace repo (no public remote configured yet);
 domain owned, deployment pending. Hallmark Terminal-inspired

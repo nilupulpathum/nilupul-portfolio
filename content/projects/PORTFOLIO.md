@@ -1,7 +1,7 @@
-# This Portfolio (nilupulpathum.dev)
+# This Portfolio (nilupulpathum.me)
 
 Repository: local workspace only — no public remote configured
-yet (as of 2026-12-13). Domain: nilupulpathum.dev (owned;
+yet (as of 2026-12-13). Domain: nilupulpathum.me (owned;
 deployment pending, see Status).
 
 Status: Draft — facts from the workspace itself, verified

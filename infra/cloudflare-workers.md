@@ -30,13 +30,13 @@ Workers & Pages → Create → **Connect to Git** → select the repo.
 ## 3. Custom domain (owner)
 
 Workers → the worker → Settings → Domains & Routes → Add custom domain:
-`nilupulpathum.dev` (and `www`, redirected). Cloudflare issues the
+`nilupulpathum.me` (and `www`, redirected). Cloudflare issues the
 certificate; DNS stays where the domain already lives — point the A/AAAA
 or CNAME at the Worker per the dashboard instructions.
 
 ## 4. Verify (anyone)
 
-- `https://nilupulpathum.dev/` renders the five sections.
+- `https://nilupulpathum.me/` renders the five sections.
 - `/cv/nilupul-pathum.pdf` returns 200 `application/pdf`.
 - GitHub figures show numbers with an "Updated …" stamp, refreshing
   at most every 6h (ISR `revalidate: 21600` in `src/lib/github.ts`).

@@ -4,7 +4,7 @@ Product:
 Nilupul Pathum Personal Portfolio.
 
 Domain:
-nilupulpathum.dev
+nilupulpathum.me
 
 Vision:
 A distinctive developer portfolio demonstrating engineering

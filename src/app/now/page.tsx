@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 const entries = [
   {
     what: "Shipping this portfolio",
-    why: "Terminal aesthetic, a glyph portrait printed from a photograph, and a talking avatar wired to a local RAG loop — all on nilupulpathum.dev.",
+    why: "Terminal aesthetic, a glyph portrait printed from a photograph, and a talking avatar wired to a local RAG loop — all on nilupulpathum.me.",
   },
   {
     what: "Voice and retrieval",

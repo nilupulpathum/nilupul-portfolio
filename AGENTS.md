@@ -88,7 +88,7 @@ Location:
 Colombo, Sri Lanka
 
 Domain:
-https://nilupulpathum.dev
+https://nilupulpathum.me
 
 GitHub:
 https://github.com/nilupulpathum
@@ -387,7 +387,7 @@ Maximum recurring budget:
 LKR 1,000 per month.
 
 Domain costs are excluded because the user already owns
-nilupulpathum.dev.
+nilupulpathum.me.
 
 The budget includes:
 - Website hosting.

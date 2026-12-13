@@ -8,7 +8,7 @@ University: University of Colombo School of Computing
 Degree: BSc Computer Science
 Year: Second year undergraduate
 
-Domain: nilupulpathum.dev
+Domain: nilupulpathum.me
 
 GitHub:
 https://github.com/nilupulpathum

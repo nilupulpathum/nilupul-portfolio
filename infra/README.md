@@ -5,7 +5,7 @@ already owned). Nothing here costs anything.
 
 | Surface | Runs | Purpose |
 |---|---|---|
-| Cloudflare Workers (+ Git integration) | `nilupul-portfolio` | The site itself, at the edge, custom domain `nilupulpathum.dev` |
+| Cloudflare Workers (+ Git integration) | `nilupul-portfolio` | The site itself, at the edge, custom domain `nilupulpathum.me` |
 | Oracle Always Free A1 (2 OCPU / 12 GB) | Ubuntu 24.04 aarch64 | Phase 2 avatar backend (STT, LLM proxy, TTS, RAG). Baseline only for now |
 
 ## Runbooks
