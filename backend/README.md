@@ -21,6 +21,11 @@ Running backend/smoke.py against a live server uses Groq quota.
   text frame with speak enabled for automatic playback.
 - Local bge-small-en-v1.5 and SQLite vector + FTS5 retrieval provide approved
   context to Groq openai/gpt-oss-120b. The answer frame includes captions and sources.
+  Index manifest v2 (D-25): profile, CV, public GitHub, published case studies
+  (`npm run rag:export` generates content/knowledge-base/case-studies.json from
+  src/lib/case-studies.ts), and published journal entries. Refresh flow:
+  `python backend/rag_index.py --check` (diff report, writes nothing), owner
+  approves, then `python backend/rag_index.py` rebuilds.
 - Groq canopylabs/orpheus-v1-english returns WAV clips for up to 200 characters
   each. The browser acknowledges each decoded clip with {"type":"next"}.
   A done frame ends delivery. Playback finishes when the last scheduled clip ends.

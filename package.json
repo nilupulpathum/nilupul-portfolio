@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "glyph": "node scripts/make-glyph-portrait.mjs",
-    "sloplint": "node scripts/sloplint.mjs"
+    "sloplint": "node scripts/sloplint.mjs",
+    "rag:export": "node scripts/export-rag-case-studies.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",

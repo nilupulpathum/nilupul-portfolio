@@ -91,3 +91,16 @@ Owner instructed dropping the live-demo item from the remaining plan.
 No hosted project demos will be built unless the owner revives this.
 Phase 1 GitHub public integration and repository links on case
 studies are unaffected.
+
+## D-25 — RAG manifest v2 expansion (owner-approved 2026-12-13)
+
+Supersedes the D-18 source list. Indexed: site profile, public CV,
+public GitHub repos, the five published case studies (derived from
+src/lib/case-studies.ts via `npm run rag:export` into
+content/knowledge-base/case-studies.json — single source of truth is
+the site copy), and published journal entries when they exist
+(drafts excluded). Personal FAQ still excluded (none supplied).
+Update workflow: `rag_index.py --check` diff report → owner approval
+→ rebuild. Verified: 46 chunks; retrieval + live-answer tests pass,
+including decline probes (no digit-recognizer metrics, no invented
+awards/employment) and ArchGuard precision (231 passed, 4 skipped).
