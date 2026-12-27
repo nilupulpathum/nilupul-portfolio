@@ -148,7 +148,8 @@
         }
       ],
       "stack": "Godot 4.8, GDScript, GdUnit4, PowerShell",
-      "repository": "https://github.com/nilupulpathum/Carromancy"
+      "repository": "https://github.com/nilupulpathum/Carromancy",
+      "download": "https://npathum2004.itch.io/carromancy"
     },
     {
       "slug": "this-portfolio",

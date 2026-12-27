@@ -52,6 +52,21 @@ export default async function CaseStudyPage({ params }: Props) {
               <dt>Stack</dt>
               <dd>{study.stack}</dd>
             </div>
+            {study.download ? (
+              <div className={styles.metaRow}>
+                <dt>Download</dt>
+                <dd>
+                  <a
+                    className={styles.link}
+                    href={study.download}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {study.download.replace(/^https?:\/\//, "")}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
             {study.repository ? (
               <div className={styles.metaRow}>
                 <dt>Repository</dt>

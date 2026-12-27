@@ -11,6 +11,7 @@ export type CaseStudy = {
   sections: { heading: string; paragraphs: string[] }[];
   stack: string;
   repository?: string;
+  download?: string;
 };
 
 export const caseStudies: readonly CaseStudy[] = [
@@ -165,6 +166,7 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
     stack: "Godot 4.8, GDScript, GdUnit4, PowerShell",
     repository: "https://github.com/nilupulpathum/Carromancy",
+    download: "https://npathum2004.itch.io/carromancy",
   },
   {
     slug: "this-portfolio",
