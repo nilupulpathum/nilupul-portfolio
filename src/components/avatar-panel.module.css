@@ -20,8 +20,19 @@
 }
 
 .talk,
-.mode {
+.mode,
+.ask {
   min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .talk {

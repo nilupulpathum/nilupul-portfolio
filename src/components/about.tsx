@@ -80,6 +80,14 @@ export function About() {
           <h2 id="about-title" className={styles.title}>
             About
           </h2>
+          <figure className={styles.photoWrap}>
+            <img
+              src="/images/nilupul-portrait.png"
+              alt={profile.name}
+              className={styles.photo}
+              loading="lazy"
+            />
+          </figure>
           {hasCv() ? (
             <a className={`btn btn--secondary ${styles.cv}`} href={cvPath}>
               CV (PDF)

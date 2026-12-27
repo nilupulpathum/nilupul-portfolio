@@ -44,6 +44,93 @@ function sourceLabels(sources: string[]): string[] {
   return labels;
 }
 
+type ControlIconName =
+  | "mic"
+  | "mic-stop"
+  | "continuous"
+  | "volume-on"
+  | "volume-off"
+  | "pause"
+  | "play"
+  | "stop"
+  | "send";
+
+function ControlIcon({ name }: { name: ControlIconName }) {
+  const common = {
+    width: 15,
+    height: 15,
+    viewBox: "0 0 16 16",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "square" as const,
+    "aria-hidden": true as const,
+    focusable: false,
+  };
+  switch (name) {
+    case "mic":
+      return (
+        <svg {...common}>
+          <rect x="6" y="2" width="4" height="7" />
+          <path d="M3.5 7.5v1a4.5 4.5 0 0 0 9 0v-1" />
+          <path d="M8 13v2M5.5 15h5" />
+        </svg>
+      );
+    case "mic-stop":
+      return (
+        <svg {...common}>
+          <rect x="4" y="4" width="8" height="8" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "continuous":
+      return (
+        <svg {...common}>
+          <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none" />
+          <path d="M4.8 4.8a4.5 4.5 0 0 0 0 6.4M11.2 4.8a4.5 4.5 0 0 1 0 6.4" />
+          <path d="M2.5 2.5a7.8 7.8 0 0 0 0 11M13.5 2.5a7.8 7.8 0 0 1 0 11" />
+        </svg>
+      );
+    case "volume-on":
+      return (
+        <svg {...common}>
+          <path d="M2.5 6h2.8L9 3v10l-3.7-3H2.5Z" />
+          <path d="M11.5 5.8a3.2 3.2 0 0 1 0 4.4M13.5 3.8a6 6 0 0 1 0 8.4" />
+        </svg>
+      );
+    case "volume-off":
+      return (
+        <svg {...common}>
+          <path d="M2.5 6h2.8L9 3v10l-3.7-3H2.5Z" />
+          <path d="M11.5 5.8 14.5 10.2M14.5 5.8 11.5 10.2" />
+        </svg>
+      );
+    case "pause":
+      return (
+        <svg {...common}>
+          <path d="M5.5 3.5v9M10.5 3.5v9" />
+        </svg>
+      );
+    case "play":
+      return (
+        <svg {...common}>
+          <path d="M5 3.5 12.5 8 5 12.5Z" />
+        </svg>
+      );
+    case "stop":
+      return (
+        <svg {...common}>
+          <rect x="4" y="4" width="8" height="8" />
+        </svg>
+      );
+    case "send":
+      return (
+        <svg {...common}>
+          <path d="M2.5 8h10.5M9 4l4 4-4 4" />
+        </svg>
+      );
+  }
+}
+
 type Session = {
   controller: AbortController;
   context: AudioContext | null;
@@ -250,6 +337,9 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
           disabled={busy && phase !== "requesting"}
           aria-pressed={phase === "listening"}
         >
+          <span className={styles.icon}>
+            <ControlIcon name={phase === "listening" ? "mic-stop" : "mic"} />
+          </span>
           {phase === "listening" ? "Finish question" : "Tap to talk"}
         </button>
         <button
@@ -259,6 +349,9 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
           disabled={phase !== "idle" && !continuous}
           aria-pressed={continuous}
         >
+          <span className={styles.icon}>
+            <ControlIcon name="continuous" />
+          </span>
           {continuous ? "End continuous" : "Start continuous"}
         </button>
         <button
@@ -268,15 +361,24 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
           aria-pressed={speechOn}
           title={speechOn ? "Avatar replies will be spoken aloud" : "Avatar replies stay text-only"}
         >
+          <span className={styles.icon}>
+            <ControlIcon name={speechOn ? "volume-on" : "volume-off"} />
+          </span>
           {speechOn ? "Voice on" : "Voice off"}
         </button>
         {playing && (
           <button type="button" className={`btn btn--secondary ${styles.mode}`} onClick={togglePause}>
+            <span className={styles.icon}>
+              <ControlIcon name={phase === "paused" ? "play" : "pause"} />
+            </span>
             {phase === "paused" ? "Resume" : "Pause"}
           </button>
         )}
         {busy && (
           <button type="button" className={`btn btn--secondary ${styles.mode}`} onClick={() => stop()}>
+            <span className={styles.icon}>
+              <ControlIcon name="stop" />
+            </span>
             Stop
           </button>
         )}
@@ -327,7 +429,10 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
           autoComplete="off"
           disabled={phase !== "idle"}
         />
-        <button type="submit" className="btn btn--secondary" disabled={phase !== "idle"}>
+        <button type="submit" className={`btn btn--secondary ${styles.ask}`} disabled={phase !== "idle"}>
+          <span className={styles.icon}>
+            <ControlIcon name="send" />
+          </span>
           Ask
         </button>
       </form>
