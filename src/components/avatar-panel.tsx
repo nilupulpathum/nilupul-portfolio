@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { capture, converse, pcm16 } from "@/lib/avatar-audio";
 import { caseStudyBySlug } from "@/lib/case-studies";
-import { disclosure } from "@/lib/profile";
 import styles from "./avatar-panel.module.css";
 
 const statuses = {
@@ -436,7 +435,6 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
           Ask
         </button>
       </form>
-      <p className={styles.disclosure}>{disclosure}</p>
     </div>
   );
 }
