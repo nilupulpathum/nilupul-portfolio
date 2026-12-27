@@ -13,7 +13,7 @@ type Line = { kind: "in" | "out" | "err"; text: string };
 
 const HELP = [
   "about — who Nilupul is",
-  "work — the five projects",
+  "work — the six projects",
   "project <name> — one project, with its case study",
   "github — public GitHub presence",
   "journal — engineering notes",

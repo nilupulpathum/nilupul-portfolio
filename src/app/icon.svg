@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#08100a" />
+  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#2d4a34" stroke-width="2" />
+  <text
+    x="16"
+    y="21.5"
+    text-anchor="middle"
+    fill="#6ef78c"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    font-size="16"
+    font-weight="700"
+    letter-spacing="-0.5"
+  >NP</text>
+</svg>

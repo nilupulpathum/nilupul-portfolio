@@ -141,6 +141,32 @@ export const caseStudies: readonly CaseStudy[] = [
     repository: "https://github.com/nilupulpathum/comfyui-dlss5-neural",
   },
   {
+    slug: "carromancy",
+    name: "Carromancy",
+    summary:
+      "A compact 2D carrom push-your-luck score game for PC (Windows, mouse): one board, six planned stages, and a Queen you can Bank or Cover.",
+    status:
+      "Solo project · In progress (M2 Checkpoint B playable; Stage 1 run live)",
+    sections: [
+      {
+        heading: "Gameplay & rules",
+        paragraphs: [
+          "The board features the Queen, nine plain coins, a striker, four pockets, slingshot aiming with mouse-wheel fine-tuning, baseline striker placement, and wood-on-wood audio cues.",
+          "In the playable Stage 1 preview, players aim to reach 8 points in 5 flicks with one starting life. Potting the Queen pauses play for a risk-reward choice: Bank for 3 immediate points, or Cover to chase 10 bonus points by potting a plain coin on the next flick without a foul.",
+        ],
+      },
+      {
+        heading: "Physics & verification",
+        paragraphs: [
+          "Board physics run at 120 Hz with shape-cast continuous collision detection (CCD), calibrated restitution and slide resistance, and a 0.25-second settle window (with an 8-second hard-freeze cap) so every flick resolves to one deterministic ShotOutcome.",
+          "Verified with headless GdUnit4 test suites covering stage rules, full board flow, M1 physics behaviours, and a 100-flick seeded stress suite checking for zero tunnelling, zero overboard escapes, and reliable settle times.",
+        ],
+      },
+    ],
+    stack: "Godot 4.8, GDScript, GdUnit4, PowerShell",
+    repository: "https://github.com/nilupulpathum/Carromancy",
+  },
+  {
     slug: "this-portfolio",
     name: "This Portfolio",
     summary:

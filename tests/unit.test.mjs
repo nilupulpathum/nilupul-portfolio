@@ -69,9 +69,9 @@ describe("markdown renderer", () => {
 });
 
 describe("projects and case studies", () => {
-  it("keeps all 5 projects in sync with non-empty case studies", () => {
-    assert.equal(projects.length, 5);
-    assert.equal(caseStudies.length, 5);
+  it("keeps all 6 projects in sync with non-empty case studies", () => {
+    assert.equal(projects.length, 6);
+    assert.equal(caseStudies.length, 6);
     for (const project of projects) {
       const study = caseStudyBySlug(project.slug);
       assert.ok(study, `missing case study for ${project.slug}`);
