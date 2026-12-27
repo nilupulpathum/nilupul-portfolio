@@ -11,7 +11,7 @@ Change it on purpose; the file is the rule.
 - Job: hire. The work is the page; the close is contact, not an email field.
 
 ## Tokens
-`tokens.css` is the source of truth once the scaffold runs. Roles:
+`src/app/globals.css` (`:root`) is the source of truth. Roles:
 
 ```css
 --color-paper: oklch(12.5% 0.012 150);  --color-paper-2: oklch(16% 0.016 150);
@@ -36,14 +36,14 @@ Change it on purpose; the file is the rule.
 ## Layout
 - Container 1440px, gutter 64px, 12 columns, 32px gap.
 - Hero: Stage. Text on 1–5, glyph portrait on 6–12 at ~52svh, avatar controls docked under the portrait (D-19: one face, no duplicate section; portrait steps down from 68 so hero, panel included, holds one screen).
-- Sections: hero (with avatar controls) · work index · GitHub figures · about · journal+now · contact · footer.
+- Sections: hero (with avatar controls) · work index · GitHub figures · about · contact · footer. (Journal and Now live on standalone routes `/journal` and `/now`.)
 - No radius, no card, no shadow. Structure is hairlines and three lightness steps.
 - Type runs on one ladder: 60 display → 24 section head → 44 statement → 36 index item → 15 body → 13 meta. Section heads stay small by choice (F-04.1); the statement, the index rows and the email address carry the scale, and gate 78 is waived on those grounds.
 - Section rhythm: 64 / 96 / 112 per side, so measured content gaps at 1440 land at 141 · 143 · 163 · 195 across hero, work, GitHub, about and contact. Every gap is over the 120px floor and no two are equal, which is what keeps the page from marching.
 - Body is a flex column: short pages hold the footer on the bottom edge instead of leaving a dead half-screen under it.
 
 ## Sections
-- Work index: h2 left, one status line right, then numbered rows (01–03) in `--text-display-s` over hairline rules. Names only — no descriptions, metrics or dates until the case studies are approved (D-15), and no row links while there is nowhere to go.
+- Work index: h2 left, one status line right, then numbered rows (01–05) in `--text-display-s` over hairline rules, linking to the five approved case studies under `/work/<slug>` (D-15 fulfilled in F-13).
 - GitHub figures: h2 caption left, cache status right, then three stat blocks (public repositories, 12-month contributions, longest day streak) in `--text-display-s` over hairline rules, then the 53-week contribution grid in accent quartiles. Numbers are live from GraphQL with a 6h cache; without a token the blocks hold "—" and the status line says so. Under 40rem the grid keeps the most recent 26 weeks.
 - About: h2 in a 3fr column as a small caption, the approved 35-word introduction in the 9fr column at `--text-statement`, 30ch measure. The statement is the section's mass; the label stays quiet.
 - Contact: a small "Contact" caption, then the address itself as a `--text-display-s` line that carries the section. The local part and the domain sit in separate text nodes with a `<wbr>` between, so it breaks after the `@` and never mid-token; below 40rem it steps down to 5vw. One primary "Write to me" control, then a hairline row of three secondary links at meta size.
@@ -76,7 +76,7 @@ Change it on purpose; the file is the rule.
 - The whole plate is repainted every animating frame. Glyphs overhang their cells, so a partial repaint leaves seams, stale spark glyphs and a hot ring that survives the cursor — the failure the first build shipped.
 
 ## Avatar conversation (P2.3)
-- Controls dock under the hero portrait: tap-to-toggle talk (D-08), continuous toggle, text fallback, captions, stop, "View sources", disclosure. No second portrait anywhere.
+- Controls dock under the hero portrait: tap-to-toggle talk (D-08), continuous toggle, `Voice on/off` speech toggle, text fallback, captions, stop, "View sources", disclosure. No second portrait anywhere.
 - Push-to-talk: tap toggles, trailing quiet (1.2s energy VAD, interim until Silero evaluation) ends the turn, press-and-hold is secondary, Escape stops. Mic permission follows the tap; audio lives in memory, is sent once, never stored.
 - Continuous: 30s window starts after each answer, any turn resets it, expiry ends silently. Mic locks while Nilupul speaks.
 - Groq preset speech plays alongside captions. Pause, resume and stop control playback. Captions remain available on speech failure.

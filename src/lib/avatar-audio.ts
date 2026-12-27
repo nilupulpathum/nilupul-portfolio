@@ -75,6 +75,27 @@ type Turn = {
   onPlayback: (analyser: AnalyserNode) => void;
 };
 
+async function answerViaHttp(
+  question: string,
+  signal: AbortSignal,
+): Promise<{ answer: string; sources: string[] }> {
+  const response = await fetch(`${BACKEND}/api/answer`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question }),
+    signal,
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = (await response.json()) as { answer?: unknown; sources?: unknown };
+  if (typeof data.answer !== "string" || !data.answer.trim()) {
+    throw new Error("Missing answer");
+  }
+  const sources = Array.isArray(data.sources)
+    ? data.sources.filter((item): item is string => typeof item === "string")
+    : [];
+  return { answer: data.answer.trim(), sources };
+}
+
 export async function converse(input: string | ArrayBuffer, turn: Turn) {
   const { signal, context } = turn;
   signal.throwIfAborted();
@@ -161,6 +182,19 @@ export async function converse(input: string | ArrayBuffer, turn: Turn) {
         }
       };
     });
+  } catch (error) {
+    if (typeof input === "string" && !answered && !signal.aborted) {
+      try {
+        const fallback = await answerViaHttp(input, signal);
+        answered = true;
+        turn.onQuestion(input);
+        turn.onAnswer(fallback.answer, fallback.sources);
+        return;
+      } catch {
+        throw new Error("Avatar unavailable. Please try again later.");
+      }
+    }
+    throw error;
   } finally {
     clearTimeout(timeout);
     socket.onmessage = socket.onclose = socket.onerror = null;

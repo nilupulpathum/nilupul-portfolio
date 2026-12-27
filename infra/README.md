@@ -5,16 +5,15 @@ already owned). Nothing here costs anything.
 
 | Surface | Runs | Purpose |
 |---|---|---|
-| Cloudflare Workers (+ Git integration) | `nilupul-portfolio` | The site itself, at the edge, custom domain `nilupulpathum.me` |
-| Oracle Always Free A1 (2 OCPU / 12 GB) | Ubuntu 24.04 aarch64 | Phase 2 avatar backend (STT, LLM proxy, TTS, RAG). Baseline only for now |
+| Cloudflare Workers (+ Git integration) | `nilupul-portfolio` | The site itself, at the edge, custom domain `nilupulpathum.me` (F-16) |
+| Cloudflare Worker (`worker/`) | `nilupul-avatar` | Production avatar backend (`api.nilupulpathum.me`, D-26; supersedes Oracle Always Free A1) |
 
 ## Runbooks
 
 - `cloudflare-workers.md` — connect the repo, build settings, secrets,
   custom domain, verify.
-- `oracle-a1.md` — tenancy, instance shape, keys, ingress rules.
-- `oracle-setup.sh` — idempotent baseline for the box. Run once per
-  fresh instance over SSH.
+- `../worker/README.md` — deploy and refresh the production avatar Worker (`nilupul-avatar`).
+- `oracle-a1.md` / `oracle-setup.sh` — archived Oracle A1 runbooks (superseded by D-26 due to `ap-singapore-1` capacity).
 
 ## Who does what
 

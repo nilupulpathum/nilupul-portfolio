@@ -22,12 +22,12 @@
 | Monthly budget | LKR 1,000 maximum | APPROVED |
 | Concurrency | 1–5 users | APPROVED |
 | Availability | Mostly available | APPROVED |
-| Hosting | Frontend LIVE on Cloudflare Workers at nilupulpathum.me (F-16); avatar backend as Cloudflare Worker (D-26) | OPEN |
+| Hosting | Frontend LIVE on Cloudflare Workers at nilupulpathum.me (F-16); avatar backend as Cloudflare Worker (D-26) | APPROVED |
 | TTS | Groq Orpheus for now, Sopro deferred (D-22) | APPROVED |
 | STT | Groq Whisper (D-22) | APPROVED |
-| LLM | To be proposed | OPEN |
-| Push-to-talk mechanics | To be shown in proposal | OPEN |
-| Project list | 3 initial projects | CONFIRMED |
+| LLM | Groq `openai/gpt-oss-120b` + Cloudflare Workers AI fallback (D-03a) | APPROVED |
+| Push-to-talk mechanics | Tap-to-toggle with VAD auto-end; press-and-hold secondary; Space / Escape (D-08) | APPROVED |
+| Project list | 5 projects with case studies (F-13) | CONFIRMED |
 | CV | Hosted PDF, gated (Q-04 option B) | CONFIRMED |
 | Contact | Email link | APPROVED |
 

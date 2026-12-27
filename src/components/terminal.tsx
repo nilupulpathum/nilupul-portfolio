@@ -20,7 +20,7 @@ const HELP = [
   "now — what is being explored",
   "contact — how to reach him",
   "cv — curriculum vitae",
-  "ask <question> — ask the avatar (needs the local backend)",
+  "ask <question> — ask the avatar",
   "clear — empty this log",
 ];
 
@@ -105,7 +105,7 @@ async function run(raw: string): Promise<Line[]> {
         return [
           {
             kind: "err",
-            text: "Backend offline — start backend/server.py to ask the avatar.",
+            text: "Avatar backend unavailable. Please try again later.",
           },
         ];
       }
@@ -117,7 +117,7 @@ async function run(raw: string): Promise<Line[]> {
 
 export function Terminal() {
   const [lines, setLines] = useState<Line[]>([
-    { kind: "out", text: "nilupul.dev command interface — type: help" },
+    { kind: "out", text: "nilupulpathum.me command interface — type: help" },
   ]);
   const logRef = useRef<HTMLDivElement>(null);
 
@@ -131,7 +131,7 @@ export function Terminal() {
     const out = await run(clean);
     setLines((prev) =>
       out.some((line) => line.text === "__clear__")
-        ? [{ kind: "out", text: "nilupul.dev command interface — type: help" }]
+        ? [{ kind: "out", text: "nilupulpathum.me command interface — type: help" }]
         : [...prev, { kind: "in", text: `› ${clean}` }, ...out],
     );
   }

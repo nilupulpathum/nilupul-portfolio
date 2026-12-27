@@ -204,7 +204,17 @@ export function AvatarPanel({ onPlayback }: { onPlayback: (node: AnalyserNode | 
 
   return (
     <div className={styles.panel} onKeyDown={(event) => {
-      if (event.key === "Escape") stop();
+      if (event.key === "Escape") {
+        stop();
+        return;
+      }
+      if (event.key === " ") {
+        const tag = (event.target as HTMLElement | null)?.tagName;
+        if (tag && ["INPUT", "TEXTAREA", "BUTTON", "A", "SUMMARY"].includes(tag)) return;
+        event.preventDefault();
+        if (active.current?.stopRecording) active.current.stopRecording();
+        else if (!active.current) void start();
+      }
     }}>
       <p className={styles.status} role="status" aria-live="polite">
         {error ?? statuses[phase]}

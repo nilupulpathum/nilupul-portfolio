@@ -8,6 +8,7 @@
     "dev": "next dev",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "test": "node --test tests/unit.test.mjs",
     "glyph": "node scripts/make-glyph-portrait.mjs",
     "sloplint": "node scripts/sloplint.mjs",
     "rag:export": "node scripts/export-rag-case-studies.mjs",

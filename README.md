@@ -1,40 +1,37 @@
-# Nilupul Pathum — Portfolio Agent Kit
+# Nilupul Pathum — Portfolio (`nilupulpathum.me`)
 
-This is the complete project specification and starter workspace
-for building Nilupul's personal portfolio through an iterative,
-user-approved development process.
+Hallmark Terminal-inspired personal portfolio for Nilupul Pathum, built with Next.js (App Router, TypeScript) and deployed on Cloudflare Workers.
 
-This package is NOT the finished website.
+## Architecture
 
-## Start here
+- **Frontend (`src/`):** Next.js 15 + React 19 + TypeScript, deployed to Cloudflare Workers via `@opennextjs/cloudflare` (`nilupulpathum.me`, F-16).
+  - Homepage (`/`): Stage hero with canvas glyph portrait + docked talking avatar controls, 5-project work index, live GitHub contribution figures (GraphQL, 6h cache), About section with technology tags and CV PDF link, and Contact band.
+  - Routes: `/work`, `/work/[slug]` (5 case studies), `/journal`, `/journal/[slug]` (SSG from `content/journal/entries.json`), `/terminal` (safe command interface on site data), `/now`.
+- **Production Avatar Backend (`worker/`):** TypeScript Cloudflare Worker (`nilupul-avatar`, D-26) implementing `GET /healthz`, `POST /api/answer`, and `WS /talk`. Uses Workers AI `bge-small-en-v1.5` + BM25 RRF retrieval over bundled chunks (`worker/src/chunks.json`), Groq `openai/gpt-oss-120b` (with Cloudflare Workers AI fallback, D-03a), Groq Whisper STT, and Groq Orpheus English TTS (`austin`, D-22; Sopro deferred).
+- **Local Dev Avatar Backend (`backend/`):** Python 3.12 + FastAPI + `sqlite-vec`/FTS5 hybrid RAG loop and index builder (`backend/rag_index.py`, `backend/export_worker_chunks.py`).
 
-1. Read AGENTS.md.
-2. Read every document in docs/.
-3. Read every SKILL.md in skills/.
-4. Locate the Hallmark skill installed in your coding agent.
-5. Read its complete SKILL.md and Terminal theme reference.
-6. Present the Phase 0 design and technical blueprint.
-7. Wait for Nilupul's explicit approval before coding.
+## Development & Verification
 
-## Main objectives
+```powershell
+# Frontend dev server (http://127.0.0.1:3000)
+npm run dev
 
-- Hallmark Terminal-inspired personal portfolio.
-- Project case studies.
-- GitHub public profile and repository integration.
-- LinkedIn profile link.
-- CV placeholder and email contact.
-- Animated glyph portrait of Nilupul.
-- Voice interaction using Sopro TTS and an approved voice clone.
-- Offline LLM with RAG over approved personal information.
-- Engineering journal.
-- Interactive terminal.
-- Currently exploring / Now page.
+# Start both frontend and local Python avatar backend (Windows)
+.\start-backend.bat
 
-## Important
+# Run local Cloudflare Worker avatar backend (http://127.0.0.1:8787)
+npm run avatar:dev
 
-The agent must ask before making decisions.
+# Offline automated tests (zero Groq quota)
+npm test
+backend/.venv/Scripts/python -m unittest discover -s backend -p "test_*.py" -v
 
-Do not invent personal information, metrics, achievements,
-project details, testimonials or technical benchmarks.
+# Typecheck, build, and design linter
+npm run typecheck
+npm run build
+npm run sloplint
+```
 
-Do not implement the website before Phase 0 approval.
+## Governance
+
+All product, content, and deployment decisions follow the owner-approved workflow in [AGENTS.md](AGENTS.md), tracked in [docs/DECISION_REGISTER.md](docs/DECISION_REGISTER.md) and [docs/FEEDBACK_LOG.md](docs/FEEDBACK_LOG.md).

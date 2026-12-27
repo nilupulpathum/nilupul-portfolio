@@ -17,15 +17,24 @@
  */
 
 import chunksData from "./chunks.json";
+import {
+  SAMPLE_RATE,
+  TOP_K,
+  buildKeywordIndex,
+  keywordRanking,
+  pcmToWav,
+  speechChunks,
+} from "./helpers";
 
 type Chunk = { source: string; category: string; text: string; embedding: number[] };
+type ChatMessage = { role: string; content: string };
 
 interface Env {
   AI: {
     run(
       model: string,
-      inputs: { text: string[] },
-    ): Promise<{ data: number[][] }>;
+      inputs: { text: string[] } | { messages: ChatMessage[]; max_tokens?: number },
+    ): Promise<{ data?: number[][]; response?: string }>;
   };
   GROQ_API_KEY: string;
   GROQ_TTS_VOICE?: string;
@@ -33,13 +42,11 @@ interface Env {
 
 const GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_CHAT_MODEL = "openai/gpt-oss-120b";
+const FALLBACK_CHAT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const AUDIO_URL = "https://api.groq.com/openai/v1/audio";
 const STT_MODEL = "whisper-large-v3-turbo";
 const TTS_MODEL = "canopylabs/orpheus-v1-english";
 const EMBED_MODEL = "@cf/baai/bge-small-en-v1.5";
-const ORPHEUS_LIMIT = 200;
-const SAMPLE_RATE = 16000;
-const TOP_K = 4;
 
 const SYSTEM_PROMPT =
   "You are Nilupul, a professional AI representation of Nilupul Pathum. " +
@@ -85,50 +92,11 @@ function jsonResponse(request: Request, body: unknown, status = 200): Response {
 // ---------------------------------------------------------------- retrieval
 
 const CHUNKS = chunksData as Chunk[];
-
-function tokens(text: string): string[] {
-  return text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-}
-
-const DOC_BAGS = CHUNKS.map((chunk) => {
-  const bag = new Map<string, number>();
-  for (const token of tokens(chunk.text)) bag.set(token, (bag.get(token) ?? 0) + 1);
-  return bag;
-});
-const DOC_LENGTHS = DOC_BAGS.map((bag) => [...bag.values()].reduce((a, b) => a + b, 0));
-const AVG_DOC_LENGTH = DOC_LENGTHS.reduce((a, b) => a + b, 0) / Math.max(1, DOC_LENGTHS.length);
-const DOC_FREQ = new Map<string, number>();
-for (const bag of DOC_BAGS) {
-  for (const token of bag.keys()) DOC_FREQ.set(token, (DOC_FREQ.get(token) ?? 0) + 1);
-}
-
-function keywordRanking(question: string): number[] {
-  const k1 = 1.2;
-  const b = 0.75;
-  const queryTokens = [...new Set(tokens(question))];
-  const scores = CHUNKS.map((_chunk, index) => {
-    const bag = DOC_BAGS[index];
-    const lengthNorm = 1 - b + (b * DOC_LENGTHS[index]) / AVG_DOC_LENGTH;
-    let score = 0;
-    for (const token of queryTokens) {
-      const tf = bag.get(token) ?? 0;
-      if (!tf) continue;
-      const df = DOC_FREQ.get(token) ?? 0;
-      const idf = Math.log(1 + (CHUNKS.length - df + 0.5) / (df + 0.5));
-      score += (idf * (tf * (k1 + 1))) / (tf + k1 * lengthNorm);
-    }
-    return { index, score };
-  });
-  return scores
-    .filter((s) => s.score > 0)
-    .sort((a, b) => b.score - a.score || a.index - b.index)
-    .slice(0, TOP_K * 2)
-    .map((s) => s.index);
-}
+const KEYWORD_INDEX = buildKeywordIndex(CHUNKS);
 
 async function vectorRanking(env: Env, question: string): Promise<number[]> {
   const result = await env.AI.run(EMBED_MODEL, { text: [question] });
-  const query = result.data[0];
+  const query = result.data?.[0];
   if (!query) return [];
   const scored = CHUNKS.map((chunk, index) => {
     let dot = 0;
@@ -157,7 +125,7 @@ async function retrieve(env: Env, question: string): Promise<Chunk[]> {
   for (const [rank, index] of vectorHits.entries()) {
     fused.set(index, (fused.get(index) ?? 0) + 1 / (60 + rank));
   }
-  for (const [rank, index] of keywordRanking(question).entries()) {
+  for (const [rank, index] of keywordRanking(KEYWORD_INDEX, question).entries()) {
     fused.set(index, (fused.get(index) ?? 0) + 1 / (60 + rank));
   }
   return [...fused.entries()]
@@ -174,15 +142,16 @@ function groqKey(env: Env): string {
   return key;
 }
 
-async function groqAnswer(env: Env, question: string, context: string[]): Promise<string> {
-  const messages: { role: string; content: string }[] = [
-    { role: "system", content: SYSTEM_PROMPT },
-  ];
+function buildMessages(question: string, context: string[]): ChatMessage[] {
+  const messages: ChatMessage[] = [{ role: "system", content: SYSTEM_PROMPT }];
   if (context.length > 0) {
     messages.push({ role: "user", content: "Reference material:\n" + context.join("\n") });
   }
   messages.push({ role: "user", content: question });
+  return messages;
+}
 
+async function groqAnswer(env: Env, messages: ChatMessage[]): Promise<string> {
   const response = await fetch(GROQ_CHAT_URL, {
     method: "POST",
     headers: {
@@ -200,28 +169,11 @@ async function groqAnswer(env: Env, question: string, context: string[]): Promis
   return reply.trim();
 }
 
-function pcmToWav(pcm: ArrayBuffer): Blob {
-  const dataLength = pcm.byteLength;
-  const buffer = new ArrayBuffer(44 + dataLength);
-  const view = new DataView(buffer);
-  const writeString = (offset: number, value: string) => {
-    for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i));
-  };
-  writeString(0, "RIFF");
-  view.setUint32(4, 36 + dataLength, true);
-  writeString(8, "WAVE");
-  writeString(12, "fmt ");
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, 1, true);
-  view.setUint32(24, SAMPLE_RATE, true);
-  view.setUint32(28, SAMPLE_RATE * 2, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  writeString(36, "data");
-  view.setUint32(40, dataLength, true);
-  new Uint8Array(buffer, 44).set(new Uint8Array(pcm));
-  return new Blob([buffer], { type: "audio/wav" });
+async function workersAiAnswer(env: Env, messages: ChatMessage[]): Promise<string> {
+  const result = await env.AI.run(FALLBACK_CHAT_MODEL, { messages, max_tokens: 512 });
+  const reply = result.response;
+  if (typeof reply !== "string" || !reply.trim()) throw new Error("Missing fallback answer");
+  return reply.trim();
 }
 
 async function transcribePcm(env: Env, pcm: ArrayBuffer): Promise<string> {
@@ -241,21 +193,6 @@ async function transcribePcm(env: Env, pcm: ArrayBuffer): Promise<string> {
   const data = (await response.json()) as { text?: unknown };
   if (typeof data.text !== "string") throw new Error("Invalid transcript");
   return data.text.trim();
-}
-
-function speechChunks(text: string): string[] {
-  const chunks: string[] = [];
-  let remaining = text.split(/\s+/).join(" ").trim();
-  while (remaining.length > ORPHEUS_LIMIT) {
-    const windowText = remaining.slice(0, ORPHEUS_LIMIT + 1);
-    let boundary = Math.max(windowText.lastIndexOf(". ") , windowText.lastIndexOf("! "), windowText.lastIndexOf("? ")) + 1;
-    if (boundary < ORPHEUS_LIMIT / 2) boundary = windowText.lastIndexOf(" ");
-    if (boundary <= 0) boundary = ORPHEUS_LIMIT;
-    chunks.push(remaining.slice(0, boundary));
-    remaining = remaining.slice(boundary).trimStart();
-  }
-  if (remaining) chunks.push(remaining);
-  return chunks;
 }
 
 async function synthesizeChunk(env: Env, text: string): Promise<ArrayBuffer> {
@@ -286,10 +223,16 @@ async function answerQuestion(
   env: Env,
   question: string,
 ): Promise<{ answer: string; sources: string[] }> {
-  groqKey(env);
   const hits = await retrieve(env, question);
   const context = hits.map((hit) => `[${hit.source}] ${hit.text}`);
-  const reply = await groqAnswer(env, question, context);
+  const messages = buildMessages(question, context);
+  let reply: string;
+  try {
+    reply = await groqAnswer(env, messages);
+  } catch (error) {
+    console.warn("groq chat failed, falling back to Workers AI", error);
+    reply = await workersAiAnswer(env, messages);
+  }
   return { answer: reply, sources: hits.map((hit) => hit.source) };
 }
 
